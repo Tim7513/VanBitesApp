@@ -3,7 +3,7 @@
  
 ## Background
 
-The idea of this application is that you will open the application on a desktop, have a multitude of cuisine options to pick from, such as "Fine-Dining", "Casual Diner", "Chinese-American", "Japanese", etc. And then the application will generate a list of restaurants, with a rating, **some** but not **all** of their top dishes, along with their google maps rating. I will personally be selecting the restaurants that go into this application, variety and quality oriented.
+The idea of this application is that you will open the application on a desktop, have a multitude of cuisine options to pick from, such as "Fine-Dining", "Casual Diner", "Chinese-American", "Japanese", etc. And then the application will generate a list of restaurants, **some** but not **all** of their top dishes, along with their google maps rating. I will personally be selecting the restaurants that go into this application, variety and quality oriented. 
 
 This application is intended for the Vancouver native audience, or perhaps people who are visiting Vancouver and looking for some of the best restaurants to go to. As someone who loves eating and exploring restaurants, I found that going on Yelp, or Google Maps, and trying to find restaurants was just a really messy process. I wanted to make an application that conforms to the intuition of choosing a restaurant. Where a cuisine is chosen, recommendations are made, and then ratings and attributes are labeled onto those recommendations. Moreover, if I plan to go to a restaurant quite a bit before and forget the name, the wishlist helps out with that as well.
 
@@ -11,9 +11,8 @@ This application is intended for the Vancouver native audience, or perhaps peopl
 - As a user, I want to be able to add a restaurant to my wishlist of restaurants.
 - As a user, when I click into a cuisine, I want to be able to view the corresponding long list of restaurants 
 that are open in Vancouver.
-- As a user, I want to be able to select the type of cuisine I want to eat that day
+- As a user, I want to be able to select the type of cuisine I want to eat that day.
 - As a user, I want to be able to see the five-star rating on each restaurant, and some sample dishes as well.
 - As a user, I want to able to view my wishlist of restaurants that I wanted to go to.
 - As a user, I want to be able to remove a restaurant from my wishlist of restaurants.
-
-An example of text with **bold** and *italic* fonts.  
+ 
