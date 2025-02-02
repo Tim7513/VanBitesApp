@@ -3,7 +3,7 @@
  
 ## Background
 
-The idea of this application is that you will open the application on a desktop, have a multitude of cuisine options to pick from, such as "Fine-Dining", "Casual Diner", "Chinese-American", "Japanese", etc. And then the application will generate a list of restaurants, **some** but not **all** of their top dishes, along with their google maps rating. I will personally be selecting the restaurants that go into this application, variety and quality oriented. 
+The idea of this application is that you will open the application on a desktop, have a multitude of cuisine options to pick from, such as "Fine-Dining", "Casual Diner", "Chinese-American", "Japanese", etc. And then the application will generate a list of restaurants, **some** but not **all** of their top dishes, along with their google maps rating. I will personally be selecting the restaurants that go into this application, variety and quality oriented. You can then add a specific restaurant to your "wishlist", which you can view in a seperate tab.
 
 This application is intended for the Vancouver native audience, or perhaps people who are visiting Vancouver and looking for some of the best restaurants to go to. As someone who loves eating and exploring restaurants, I found that going on Yelp, or Google Maps, and trying to find restaurants was just a really messy process. I wanted to make an application that conforms to the intuition of choosing a restaurant. Where a cuisine is chosen, recommendations are made, and then ratings and attributes are labeled onto those recommendations. Moreover, if I plan to go to a restaurant quite a bit before and forget the name, the wishlist helps out with that as well.
 
