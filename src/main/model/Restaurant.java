@@ -5,7 +5,7 @@ import java.util.List;
 public class Restaurant {
     private String name;
     private double rating;
-    private ArrayList<Dish> dishes;
+    private ArrayList<String> dishes;
 
     //REQUIRES: name length > 0, 0 <= fiveStarRating <= 5
     //EFFECTS: constructs a restaurant with name, fiveStarRating,
@@ -26,8 +26,8 @@ public class Restaurant {
         //stub
         return "";
     }
-    public List<Dish> getDishes() {
-        ArrayList<Dish> stubList = new ArrayList<>();
+    public List<String> getDishes() {
+        ArrayList<String> stubList = new ArrayList<>();
         return stubList;
     }
     //EFFECTS: sets the rating of the restauurant to rating
@@ -37,7 +37,7 @@ public class Restaurant {
     public void setName(String name)  {
         //stub
     }
-    public void addDish(Dish dish1) {
+    public void addDish(String dish1) {
         //stub
     }
 

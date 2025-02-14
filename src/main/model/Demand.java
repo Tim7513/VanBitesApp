@@ -2,11 +2,11 @@ package model;
 
 public class Demand {
     private Restaurant restaurant;
-    private Dish dish;
+    private String dish;
 
 
     //constructs a demand with an according restaurant and dish
-    public Demand(Restaurant restaurant, Dish dish) {
+    public Demand(Restaurant restaurant, String dish) {
         //stub
     }
     //MODIFIES: this
@@ -16,7 +16,7 @@ public class Demand {
     }
     //MODIFIES: this
     //EFFECTS: sets the dish that is in demand to the input
-    public void setDish(Dish dish) {
+    public void setDish(String dish) {
         //stub
     }
     //EFFECTS: return the restaurant of the demand
@@ -25,9 +25,8 @@ public class Demand {
         return stubRestaurant;
     }
     //EFFECTS: returns the dish of the command
-    public Dish getDish() {
-        Dish dish = new Dish("burger", "a classic burger");
-        return dish;
+    public String getDish() {
+       return "";
     }
     }
  

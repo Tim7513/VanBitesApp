@@ -28,53 +28,53 @@ public class VanBitesApp {
     private Restaurant calabashBistro;
     
     //DISHES FOR baoBei
-    private Dish friedRice;
-    private Dish braisedPeaShoots;
+    private String friedRice;
+    private String braisedPeaShoots;
     //DISHES FOR mott32
-    private Dish dimSUm;
-    private Dish pekingDuck;
+    private String dimSUm;
+    private String pekingDuck;
     //DISHES FOR laoCai
-    private Dish grilledFish;
-    private Dish salmon;
+    private String grilledFish;
+    private String salmon;
     //DISHES FOR jadeDynasty
-    private Dish lemonChicken;
-    private Dish sizzlingBeef;
+    private String lemonChicken;
+    private String sizzlingBeef;
     //dishes for alouetteBistro
-    private Dish steakFrites;
-    private Dish frenchOnionSoup;
+    private String steakFrites;
+    private String frenchOnionSoup;
     //dishes for blackAndBlue
-    private Dish tenderLoin;
-    private Dish stripLoin;
+    private String tenderLoin;
+    private String stripLoin;
     //dishes for blueWaterCafe
-    private Dish chocolateCake;
-    private Dish oysters;
+    private String chocolateCake;
+    private String oysters;
     //dishes for fiveSailsRestaurant
-    private Dish scallops;
-    private Dish lobsterBisque;
+    private String scallops;
+    private String lobsterBisque;
     //dishes for miku
-    private Dish misoSoup;
-    private Dish sashimiPlatter;
+    private String misoSoup;
+    private String sashimiPlatter;
     //dishes for sushiBarMaumi
-    private Dish tamago;
-    private Dish sabaMackerel;
+    private String tamago;
+    private String sabaMackerel;
     //dishes for yuwa
-    private Dish sockeyeSalmon;
-    private Dish duckUdon;
+    private String sockeyeSalmon;
+    private String duckUdon;
     //dishes for masayoshi
-    private Dish smokedFish;
-    private Dish bluefinTuna;
+    private String smokedFish;
+    private String bluefinTuna;
     //dishes for theKegSteakHouse
-    private Dish ribEye;
-    private Dish spareRibs;
+    private String ribEye;
+    private String spareRibs;
     //dishes for fiorino
-    private Dish fettucineAlfredo;
-    private Dish spaghetti;
+    private String fettucineAlfredo;
+    private String spaghetti;
     //dishes for theGreekGastown
-    private Dish souvlakiPlatter;
-    private Dish calamari;
+    private String souvlakiPlatter;
+    private String calamari;
     //dishes for calabashBistro
-    private Dish braisedOxtail;
-    private Dish mangoSalad;
+    private String braisedOxtail;
+    private String mangoSalad;
 
     //EFFECTS: runs the VanBites application
     public VanBitesApp() {

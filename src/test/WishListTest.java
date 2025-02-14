@@ -10,9 +10,9 @@ public class WishListTest {
     private Restaurant restaurant3;
     private Demand demand1;
     private Demand demand2;
-    private Dish dish1;
-    private Dish dish2;
-    private Dish dish3;
+    private String dish1;
+    private String dish2;
+    private String dish3;
 
     @BeforeEach
     void setup() {
@@ -20,9 +20,9 @@ public class WishListTest {
         restaurant1 = new Restaurant("Mcdonalds",5.0);
         restaurant2 = new Restaurant("KFC", 4.0);
         restaurant3 = new Restaurant("Popeyes", 4.5);
-        dish1 = new Dish("A", "B");
-        dish2 = new Dish ("C", "D");
-        dish3 = new Dish("E", "F");
+        dish1 = "A";
+        dish2 = "B";
+        dish3 = "M";
         demand1 = new Demand(restaurant1, dish1);
         demand2 = new Demand(restaurant2, dish3);
     }

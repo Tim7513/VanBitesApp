@@ -8,14 +8,14 @@ import java.util.List.*;
 
 public class RestaurantTest {
     private Restaurant testRestaurant;
-    private Dish dish1;
-    private Dish dish2;
-    private Dish dish3;
+    private String dish1;
+    private String dish2;
+    private String dish3;
     @BeforeEach
     void setup() {
-        dish1 = new Dish("A", "B");
-        dish2 = new Dish ("C", "D");
-        dish3 = new Dish("E", "F");
+        dish1 = "E";
+        dish2 = "F";
+        dish3 = "G";
         testRestaurant = new Restaurant("Olive Garden", 2.3);
     }
     @Test
@@ -40,7 +40,7 @@ public class RestaurantTest {
     @Test
     void testaddDish() {
         assertEquals(null, testRestaurant.getDishes());
-        ArrayList<Dish> testList = new ArrayList<>();
+        ArrayList<String> testList = new ArrayList<>();
         testList.add(dish1);
         testList.add(dish2);
         testList.add(dish3);
