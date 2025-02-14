@@ -31,13 +31,13 @@ public class Restaurant {
         return stubList;
     }
     //EFFECTS: sets the rating of the restauurant to rating
-    public void setRating(float rating) {
+    public void setRating(double rating) {
         //stub
     }
     public void setName(String name)  {
         //stub
     }
-    public void addDish(String dish) {
+    public void addDish(Dish dish1) {
         //stub
     }
 

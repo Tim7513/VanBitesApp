@@ -29,8 +29,9 @@ public class Cuisine {
         //stub
     }
     //MODIFIES:this
-    //EFFECTS: adds a Restaurant to the Cuisine
-    public void addRestaurant() {
+    //EFFECTS: adds a Restaurant to the Cuisine, if the Cuisine
+    //does not already have the restaurant.
+    public void addRestaurant(Restaurant restaurant) {
         //stub
 
     }

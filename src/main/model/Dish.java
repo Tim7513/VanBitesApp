@@ -20,10 +20,12 @@ public class Dish {
         //stub
         return "";
     }
+    //MODIFIES: this
     //EFFECTS: sets the name of the dish to name;
     public void setName() {
         //stub
     }
+    //MODIFIES: this
     //EFFECTS: sets the description of the dish to parameter description
     public void setDescription() {
         //stub

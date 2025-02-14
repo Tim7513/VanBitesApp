@@ -6,7 +6,7 @@ public class Demand {
 
 
     //constructs a demand with an according restaurant and dish
-    public Demand() {
+    public Demand(Restaurant restaurant, Dish dish) {
         //stub
     }
     //MODIFIES: this
