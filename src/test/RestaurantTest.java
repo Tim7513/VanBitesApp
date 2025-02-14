@@ -22,7 +22,8 @@ public class RestaurantTest {
     void testConstructor() {
         assertEquals(2.3, testRestaurant.getRating());
         assertEquals("Olive Garden", testRestaurant.getName());
-        assertEquals(null, testRestaurant.getDishes());
+        ArrayList<String> testList = new ArrayList<>();
+        assertEquals(testList, testRestaurant.getDishes());
     }
     @Test
     void testSetName() {
@@ -39,7 +40,8 @@ public class RestaurantTest {
     }
     @Test
     void testaddDish() {
-        assertEquals(null, testRestaurant.getDishes());
+        ArrayList<String> testList0 = new ArrayList<>();
+        assertEquals(testList0, testRestaurant.getDishes());
         ArrayList<String> testList = new ArrayList<>();
         testList.add(dish1);
         testList.add(dish2);

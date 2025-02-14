@@ -11,34 +11,36 @@ public class Restaurant {
     //EFFECTS: constructs a restaurant with name, fiveStarRating,
     // and an empty list of Dishes.
     public Restaurant(String name, double rating) {
-        //stub
+        this.name = name;
+        this.rating = rating;
+        dishes = new ArrayList<>();
     }
 
     //EFFECTS: returns the rating of the restaurant
-    public float getRating()  {
-        //stub
-        return 0;
+    public double getRating()  {
+        
+        return rating;
     }
         
     
     //EFFECTS: returns the name of the restaurnat
     public String getName() {
-        //stub
-        return "";
+        return name;
     }
     public List<String> getDishes() {
-        ArrayList<String> stubList = new ArrayList<>();
-        return stubList;
+       return dishes;
     }
     //EFFECTS: sets the rating of the restauurant to rating
     public void setRating(double rating) {
-        //stub
+        this.rating = rating;
     }
     public void setName(String name)  {
-        //stub
+        this.name = name;
     }
-    public void addDish(String dish1) {
-        //stub
+    public void addDish(String dish) {
+        if (!dishes.contains(dish)) {
+            dishes.add(dish);
+        }
     }
 
 }

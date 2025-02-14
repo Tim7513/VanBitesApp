@@ -9,7 +9,7 @@ public class DemandTest {
     private Restaurant testRestaurant;
     @BeforeEach
     void setup() {
-         String testDish = "Sauteed Fish";
+        testDish = "Sauteed Fish";
         testRestaurant = new Restaurant("KFC", 1.5);
         testDemand = new Demand(testRestaurant, testDish);
 

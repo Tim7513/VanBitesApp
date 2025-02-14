@@ -31,8 +31,8 @@ public class WishListTest {
         ArrayList<Restaurant> testList1 = new ArrayList<>();
         ArrayList<Demand> testList2 = new ArrayList<>();
 
-        assertEquals(null, testWishList.getRestaurants());
-        assertEquals(null, testWishList.getDemands());
+        assertEquals(testList1, testWishList.getRestaurants());
+        assertEquals(testList2, testWishList.getDemands());
     }
 
     @Test
@@ -68,6 +68,13 @@ public class WishListTest {
         testList.remove(restaurant1);
         testWishList.removeRestaurant(restaurant1);
         assertEquals(testList, testWishList.getRestaurants());
+    }
+    @Test
+    void testGetAverageRating() {
+        testWishList.addRestaurant(restaurant1);
+        testWishList.addRestaurant(restaurant2);
+        testWishList.addRestaurant(restaurant3);
+        assertEquals(4.5, testWishList.getAverageRating());
     }
 
 

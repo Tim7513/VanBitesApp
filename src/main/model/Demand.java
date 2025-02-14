@@ -7,26 +7,26 @@ public class Demand {
 
     //constructs a demand with an according restaurant and dish
     public Demand(Restaurant restaurant, String dish) {
-        //stub
+        this.restaurant = restaurant;
+        this.dish = dish;
     }
     //MODIFIES: this
     //EFFECTS: sets the restaurant to the input
     public void setRestaurant(Restaurant restaurant) {
-        //stub
+        this.restaurant = restaurant;
     }
     //MODIFIES: this
     //EFFECTS: sets the dish that is in demand to the input
     public void setDish(String dish) {
-        //stub
+        this.dish = dish;
     }
     //EFFECTS: return the restaurant of the demand
     public Restaurant getRestaurant() {
-        Restaurant stubRestaurant = new Restaurant("711", 4.4);
-        return stubRestaurant;
+       return restaurant;
     }
     //EFFECTS: returns the dish of the command
     public String getDish() {
-       return "";
+       return dish;
     }
     }
  

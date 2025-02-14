@@ -10,29 +10,30 @@ public class Cuisine {
     //EFFECTS: constructs a cuisine object with name,
     // and a empty list of restaurants
     public Cuisine(String name) {
-        //stub
+        this.name = name;
+        restaurants = new ArrayList<>();
     }
     //EFFECTS: returns name of cuisine
     public String getName() {
-        //stub
-        return "";
+        
+        return name;
     }
     //EFFECTS: returns list of restaurant associated with cuisine
     public List<Restaurant> getRestaurants() {
-        //stub
-        ArrayList<Restaurant> stubList = new ArrayList<>();
-        return stubList;
+        return restaurants;
     }
     //MODIFIES:this
     //EFFECTS: changes Cuisine name to name
     public void setName(String name) {
-        //stub
+        this.name = name;
     }
     //MODIFIES:this
     //EFFECTS: adds a Restaurant to the Cuisine, if the Cuisine
     //does not already have the restaurant.
     public void addRestaurant(Restaurant restaurant) {
-        //stub
+       if (!restaurants.contains(restaurant)) {
+        restaurants.add(restaurant);
+       } 
 
     }
 
