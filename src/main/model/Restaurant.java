@@ -4,13 +4,13 @@ import java.util.List;
 
 public class Restaurant {
     private String name;
-    private float rating;
+    private double rating;
     private ArrayList<Dish> dishes;
 
     //REQUIRES: name length > 0, 0 <= fiveStarRating <= 5
     //EFFECTS: constructs a restaurant with name, fiveStarRating,
     // and an empty list of Dishes.
-    public Restaurant(String name, float rating) {
+    public Restaurant(String name, double rating) {
         //stub
     }
 
