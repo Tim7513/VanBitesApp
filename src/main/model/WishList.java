@@ -25,7 +25,13 @@ public class WishList {
     //MODIFIES: this
     //EFFECTS: removes a restaurant from the waitlist
     public void removeRestaurant(Restaurant restaurant) {
-        restaurants.remove(restaurant);
+        if (restaurants.isEmpty()) {
+            //do nothing
+        }
+        else {
+            restaurants.remove(restaurant);
+        }
+        
     }
     //EFFECTS: returns the list of restaurants associated with the waitlist
     public List<Restaurant> getRestaurants() {  
@@ -41,11 +47,19 @@ public class WishList {
     //MODIFIES: this
     //EFFECTS: removes a demand to the wishlist
     public void removeDemand(Demand demand) {
+        if (demands.isEmpty()) {
+            //do nothing
+        }
+        else {
         demands.remove(demand);
+        }
     }
     //EFFECTS: gets the average rating of all the restaurants in
     //the wishlist.
     public double getAverageRating() {
+    if (restaurants.isEmpty()) {
+        return 0;
+    }    
         double sum = 0;
         double length = 0;
        for (Restaurant r: restaurants) {

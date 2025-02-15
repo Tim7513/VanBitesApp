@@ -34,7 +34,6 @@ public class Cuisine {
        if (!restaurants.contains(restaurant)) {
         restaurants.add(restaurant);
        } 
-
     }
 
 }
