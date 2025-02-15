@@ -299,7 +299,6 @@ public class VanBitesApp {
             }
             runVanBites();
         }
-
     }
 
     public void wishlistOperation() {
