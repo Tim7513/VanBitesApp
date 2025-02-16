@@ -94,7 +94,6 @@ public class VanBitesApp {
     // MODIFIES: this
     // EFFECTS: initializes cuisines, restaurants and dishes.
     public void init1() {
-        // INSTANTINATING CUISINES, RESTAURANTS, AND DISHES.
         fineDining = new Cuisine("Fine-Dining");
         casualDiner = new Cuisine("Casual-Diner");
         chineseAmerican = new Cuisine("Chinese-American");
