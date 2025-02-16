@@ -93,14 +93,14 @@ public class VanBitesApp {
 
     // MODIFIES: this
     // EFFECTS: initializes cuisines, restaurants and dishes.
-    public void init() {
+    public void init1() {
         // INSTANTINATING CUISINES, RESTAURANTS, AND DISHES.
         fineDining = new Cuisine("Fine-Dining");
         casualDiner = new Cuisine("Casual-Diner");
         chineseAmerican = new Cuisine("Chinese-American");
         japanese = new Cuisine("Japanese");
         baoBei = new Restaurant("Baobei", 4.5);
-        mott32Vancouver = new Restaurant("Baobei", 4.5);
+        mott32Vancouver = new Restaurant("Mott 32 Vancouver", 4.4);
         laoCai = new Restaurant("LaoCai", 3.4);
         jadeDynasty = new Restaurant("Jade Dynasty", 3.9);
         alouetteBistro = new Restaurant("Alouette Bistro", 4.2);
@@ -115,6 +115,11 @@ public class VanBitesApp {
         fiorino = new Restaurant("Fiorino", 4.3);
         theGreekGastown = new Restaurant("The Greek Gastown", 4.4);
         calabashBistro = new Restaurant("Calabash Bistro", 3.8);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: initializes cuisines, restaurants and dishes.
+    public void init2() {
         friedRice = "Fried Rice";
         braisedPeaShoots = "Braised Pea Shoots";
         dimSum = "Dim Sum";
@@ -133,6 +138,11 @@ public class VanBitesApp {
         lobsterBisque = "Lobster Bisque";
         misoSoup = "Miso Soup";
         sashimiPlatter = "Sashimi Platter";
+    }
+
+    // MODIFIES: this, Restaurant
+    // EFFECTS: initializes cuisines, restaurants and dishes.
+    public void init3() {
         tamago = "Tamago";
         sabaMackerel = "Saba Mackerel";
         sockeyeSalmon = "Sockeye Salmon";
@@ -157,6 +167,11 @@ public class VanBitesApp {
         jadeDynasty.addDish(lemonChicken);
         jadeDynasty.addDish(sizzlingBeef);
         alouetteBistro.addDish(steakFrites);
+    }
+
+    // MODIFIES: this, Restaurant
+    // EFFECTS: initializes cuisines, restaurants and dishes.
+    public void init4() {
         alouetteBistro.addDish(frenchOnionSoup);
         blackAndBlue.addDish(tenderLoin);
         blackAndBlue.addDish(stripLoin);
@@ -180,6 +195,11 @@ public class VanBitesApp {
         theGreekGastown.addDish(calamari);
         calabashBistro.addDish(braisedOxtail);
         calabashBistro.addDish(mangoSalad);
+    }
+
+    // MODIFIES: this, Cuisine
+    // EFFECTS: initializes cuisines, restaurants and dishes.
+    public void init5() {
         // ADDING RESTAURANTS TO CUISINES
         fineDining.addRestaurant(alouetteBistro);
         fineDining.addRestaurant(blackAndBlue);
@@ -204,7 +224,11 @@ public class VanBitesApp {
     public void runVanBites() {
         boolean keepGoing = true;
         String command = "";
-        init();
+        init1();
+        init2();
+        init3();
+        init4();
+        init5();
         while (keepGoing) {
             showMenu();
             command = input.nextLine().trim();
@@ -218,6 +242,7 @@ public class VanBitesApp {
 
         }
         System.out.println("Thanks for using VanBites!");
+        System.exit(0);
 
     }
 
@@ -267,17 +292,23 @@ public class VanBitesApp {
 
     }
 
+    //EFFECTS: displays the restaurants name, rating, and dishes for a specific cuisine
     public void displayRestaurants(Cuisine cuisine) {
         for (Restaurant r : cuisine.getRestaurants()) {
             System.out.println("- " + r.getName() + " " + r.getRating() + " " + r.getDishes());
         }
     }
 
+    //MODIFIES: this, wishlist
+    //EFFECTS: runs the application of adding a restaurant within a cuisine to the wishlist
     public void specificCuisineOperation(Cuisine cuisine) {
         displayRestaurants(cuisine);
         System.out.println("Type in the Restaurant you wish to add to your WishList!");
         System.out.println("\n Or, if you've decided that none of these options work, enter h to go home");
         String command = input.nextLine().trim();
+        if (command.equals("h")) {
+            runVanBites();
+        }
         boolean selected = false;
         for (Restaurant r : cuisine.getRestaurants()) {
             if (command.equals(r.getName())) {
@@ -286,6 +317,12 @@ public class VanBitesApp {
                 break;
             }
         }
+        handlingUserInputRestaurant(selected, cuisine);
+    }
+
+    // MODIFIES: this, wishlist
+    // EFFECTS: handling user input of restaurant
+    public void handlingUserInputRestaurant(Boolean selected, Cuisine cuisine) {
         if (!selected) {
             System.out.println("\nUnrecognized! Type in the exact restaurant name!");
             System.out.println();
@@ -301,11 +338,15 @@ public class VanBitesApp {
         }
     }
 
+    // MODIFIES: this, wishlist
+    // EFFECTS: runs the wishlist application
     public void wishlistOperation() {
         showWishlist();
         specificWishListOperation();
     }
-
+    
+    //MODIFIES: this, wishlist
+    //EFFECTS: handles the majority of the user interface in the wishlist
     public void specificWishListOperation() {
         System.out.println("\n Select from:");
         System.out.println("\tr -> remove item from wishlist");
@@ -328,25 +369,50 @@ public class VanBitesApp {
         } else if (command.equals("h")) {
             runVanBites();
         }
+
     }
 
+    //MODIFIES: this, wishlist
+    //Does operation for removing a restaurant from a wishlist
     public void removeRestaurantFromWishListOperation() {
         System.out.println("Type the restaurant you want to remove");
-        String command_0 = "";
-        command_0 = input.nextLine().trim();
+        String command0 = "";
+        command0 = input.nextLine().trim();
         boolean removed = false;
         for (Restaurant r : wishlist.getRestaurants()) {
-            if (command_0.equals(r.getName())) {
+            if (command0.equals(r.getName())) {
                 wishlist.removeRestaurant(r);
                 removed = true;
                 break;
             }
         }
+        handleUserInputWishList(removed);
+    }
+
+    // MODIFIES: this, wishlist
+    // EFFECTS: handling wishlist operation for removing a restaurant from the
+    // wishlist
+    public void handleUserInputWishList(Boolean removed) {
         if (!removed) {
-            removeRestaurantFromWishListOperation();
+            System.out.println("That's not an existing restaurant! Enter r to try again or h to go home");
+            String command2 = "";
+            command2 = input.nextLine().trim();
+            if (command2.equals("r")) {
+                removeRestaurantFromWishListOperation();
+            } else if (command2.equals("h")) {
+                runVanBites();
+            } else {
+                System.out.println("You didn't enter anything valid! I'll just send you back to the WishList");
+                wishlistOperation();
+            }
+        } else {
+            System.out.println("You've removed that restaurant from the WishList!");
+            wishlistOperation();
         }
     }
 
+    //MODIFIES: this, wishlist  
+    //EFFECTS: does the operation for creating a demand and adding it onto the wishlist
     public void demandDishFromRestaurantOperation() {
         System.out.println("Type in any dish that you want to have!");
         String userDish = input.nextLine().trim();
@@ -368,8 +434,7 @@ public class VanBitesApp {
         runVanBites();
     }
 
-    
-
+    //EFFECTS: displays the options of cuisines
     public void showCuisines() {
         System.out.println("\n Select from:");
         System.out.println("\tfd -> Fine-Dining");
@@ -388,6 +453,7 @@ public class VanBitesApp {
         }
     }
 
+    //EFFECTSL displays the demands that are on the wishlist
     public void displayDemands() {
         System.out.println("Demands on WishList:");
         for (Demand d : wishlist.getDemands()) {
@@ -415,7 +481,7 @@ public class VanBitesApp {
         wishlist.removeRestaurant(restaurant);
     }
 
-    // MODIFIES: this
+    // MODIFIES: this, wishlist
     // EFFECTS: demands a dish onto the wishlist
     public void demandDish(String dish, Restaurant restaurant) {
         Demand demand = new Demand(restaurant, dish);

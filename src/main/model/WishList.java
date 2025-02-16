@@ -2,75 +2,81 @@ package model;
 
 import java.util.List;
 import java.util.ArrayList;
+
 public class WishList {
     private ArrayList<Restaurant> restaurants;
     private double averageRating;
     private ArrayList<Demand> demands;
-    
-    //EFFECTS: constructs a Wishlist object with an empty listOfRestaurants
-    //and the averageRating set to 0
+
+    // EFFECTS: constructs a Wishlist object with an empty listOfRestaurants
+    // and the averageRating set to 0
     public WishList() {
         averageRating = 0;
         restaurants = new ArrayList<>();
         demands = new ArrayList<>();
 
     }
-    //MODIFIES: this
-    //EFFECTS: adds a restaurant to the wishlist
+
+    // MODIFIES: this
+    // EFFECTS: adds a restaurant to the wishlist
     public void addRestaurant(Restaurant restaurant) {
         if (!restaurants.contains(restaurant)) {
             restaurants.add(restaurant);
         }
     }
-    //MODIFIES: this
-    //EFFECTS: removes a restaurant from the waitlist
+
+    // MODIFIES: this
+    // EFFECTS: removes a restaurant from the waitlist
     public void removeRestaurant(Restaurant restaurant) {
         if (restaurants.isEmpty()) {
-            //do nothing
-        }
-        else {
+            // do nothing
+        } else {
             restaurants.remove(restaurant);
         }
-        
+
     }
-    //EFFECTS: returns the list of restaurants associated with the waitlist
-    public List<Restaurant> getRestaurants() {  
+
+    // EFFECTS: returns the list of restaurants associated with the waitlist
+    public List<Restaurant> getRestaurants() {
         return restaurants;
     }
-    //MODIFIES: this
-    //EFFECTS: adds a demand to the wishlist
+
+    // MODIFIES: this
+    // EFFECTS: adds a demand to the wishlist
     public void addDemand(Demand demand) {
         if (!demands.contains(demand)) {
             demands.add(demand);
         }
     }
-    //MODIFIES: this
-    //EFFECTS: removes a demand to the wishlist
+
+    // MODIFIES: this
+    // EFFECTS: removes a demand to the wishlist
     public void removeDemand(Demand demand) {
         if (demands.isEmpty()) {
-            //do nothing
-        }
-        else {
-        demands.remove(demand);
+            // do nothing
+        } else {
+            demands.remove(demand);
         }
     }
-    //EFFECTS: gets the average rating of all the restaurants in
-    //the wishlist.
+
+    // EFFECTS: gets the average rating of all the restaurants in
+    // the wishlist.
     public double getAverageRating() {
-    if (restaurants.isEmpty()) {
-        return 0;
-    }    
+        if (restaurants.isEmpty()) {
+            return 0;
+        }
         double sum = 0;
         double length = 0;
-       for (Restaurant r: restaurants) {
-        sum += r.getRating();
-        length++;
-       }
-       double result = sum / length;
-       return result;
+        for (Restaurant r : restaurants) {
+            sum += r.getRating();
+            length++;
+        }
+        double result = sum / length;
+        return result;
     }
-    //EFFECTS: getting all of the demands on the wishlist.
+
+    // EFFECTS: getting all of the demands on the wishlist.
     public List<Demand> getDemands() {
-       return demands; 
+        return demands;
     }
-}   
+}
