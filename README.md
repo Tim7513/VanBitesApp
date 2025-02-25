@@ -15,4 +15,6 @@ that are open in Vancouver.
 - As a user, I want to be able to see the five-star rating on each restaurant, and some sample dishes as well.
 - As a user, I want to able to view my wishlist of restaurants that I wanted to go to.
 - As a user, I want to be able to remove a restaurant from my wishlist of restaurants.
+- As a user, when I go to the wishlist from the application menu, I want to want to be reminded to save my wishlist to file **and** have the **option** to do so.
+- As a user, when I start the application, I want to be given the option to load my wishlist from file.
  
