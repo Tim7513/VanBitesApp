@@ -7,7 +7,7 @@ import model.*;
 public class CuisineTest {
     private Cuisine testCuisine;
     private Restaurant restaurant1;
-    private Restaurant restaurant2;
+    private Restaurant restaurant2; 
     private Restaurant restaurant3;
 
     @BeforeEach
