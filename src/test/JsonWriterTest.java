@@ -42,7 +42,7 @@ public class JsonWriterTest  extends JsonTest{
             List<Demand> testList1 = new ArrayList<>();
             assertEquals(testList1, wl.getDemands());
         } catch (IOException e) {
-            fail("Exception should not have been thrown");
+            fail("The Exception should not have been thrown");
         }
     }
 
