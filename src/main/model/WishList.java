@@ -2,8 +2,13 @@ package model;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Collections;
 
-public class WishList {
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
+public class WishList implements Writable {
     private ArrayList<Restaurant> restaurants;
     private double averageRating;
     private ArrayList<Demand> demands;
@@ -78,5 +83,27 @@ public class WishList {
     // EFFECTS: getting all of the demands on the wishlist.
     public List<Demand> getDemands() {
         return demands;
+    }
+    
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("resturants", restaurants);
+        json.put("averageRating", averageRating);
+        json.put("demands", demands);
+        return json;
+    }
+
+    private JSONArray thingiesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Demand d: demands) {
+            jsonArray.put(d.toJson());
+        }
+        for (Restaurant r: restaurants) {
+            jsonArray.put(r.toJson());
+                }
+
+        return jsonArray;        
     }
 }

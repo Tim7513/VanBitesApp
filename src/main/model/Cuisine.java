@@ -3,7 +3,11 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Cuisine {
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Cuisine implements Writable {
     private String name;
     private ArrayList<Restaurant> restaurants;
 
@@ -38,6 +42,14 @@ public class Cuisine {
         if (!restaurants.contains(restaurant)) {
             restaurants.add(restaurant);
         }
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("restaurants", restaurants);
+        return json;
     }
 
 }

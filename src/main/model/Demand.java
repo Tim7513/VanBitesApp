@@ -1,6 +1,9 @@
 package model;
 
-public class Demand {
+import persistence.Writable;
+import org.json.JSONObject;
+
+public class Demand implements Writable{
     private Restaurant restaurant;
     private String dish;
 
@@ -19,6 +22,13 @@ public class Demand {
     //EFFECTS: returns the dish of the command
     public String getDish() {
         return dish;
+    }
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("restarant", restaurant);
+        json.put("dish", dish);
+        return json;
     }
 }
  

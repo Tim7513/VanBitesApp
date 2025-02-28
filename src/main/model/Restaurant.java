@@ -2,8 +2,10 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+import persistence.Writable;
+import org.json.JSONObject;
 
-public class Restaurant {
+public class Restaurant implements Writable{
     private String name;
     private double rating;
     private ArrayList<String> dishes;
@@ -52,6 +54,22 @@ public class Restaurant {
         if (!dishes.contains(dish)) {
             dishes.add(dish);
         }
+    }
+
+    
+    public void setDishes(ArrayList<String> dishes) { {
+        this.dishes = dishes;
+    }
+
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("rating", rating);
+        json.put("dishes", dishes);
+        return json;
     }
 
 }
