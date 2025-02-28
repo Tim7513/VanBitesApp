@@ -1,6 +1,7 @@
 import model.*;
 import persistence.JsonReader;
 
+import java.io.File;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -25,7 +26,7 @@ public class JsonReaderTest extends JsonTest{
 
     @Test
     void testReaderEmptyWishList() {
-        JsonReader reader = new JsonReader("./data/testReaderEmptyWorkRoom.json");
+        JsonReader reader = new JsonReader("./data/testReaderEmptyWishList.json");
         //WHAT DOES THIS MEAN???
         try {
             WishList wl = reader.read(); 
@@ -40,22 +41,20 @@ public class JsonReaderTest extends JsonTest{
 
     @Test
     void testReaderGeneralWishList() {
-        JsonReader reader = new JsonReader("./data/testReaderGeneralWorkRoom.json");
+        JsonReader reader = new JsonReader("./data/testReaderGeneralWishList.json");
         //WHAT DOES THIS MEAN?
         try {
             WishList wl = reader.read();
-            List<String> stubList = new ArrayList<>();
-            assertEquals(stubList, wl.getDemands());
-            assertEquals(stubList, wl.getRestaurants());
-            assertEquals(0, wl.getAverageRating());
+            
+            assertEquals(4.4, wl.getAverageRating());
             List<Restaurant> restaurants = wl.getRestaurants();
             assertEquals(2, restaurants.size());
             List<String> testList = new ArrayList<>();
             testList.add("Scallops");
             testList.add("Lobster Bisque");
             List<String> testList1 = new ArrayList<>();
-            testList.add("Fettucine Alfredo");
-            testList.add("Spaghetti");
+            testList1.add("Fettucine Alfredo");
+            testList1.add("Spaghetti");
             checkRestaurant("Baobei", 4.5, testList, restaurants.get(0));
             checkRestaurant("Fiorino", 4.3, testList1, restaurants.get(1));
             Restaurant testRestaurant1 = new Restaurant("Fiorino", 4.3);

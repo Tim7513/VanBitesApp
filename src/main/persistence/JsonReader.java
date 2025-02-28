@@ -15,7 +15,7 @@ import org.json.*;
 public class JsonReader {
     private String source;
 
-    // EFFECTS: constructs reader ot read from source file
+    // EFFECTS: constructs reader to read from source file
     public JsonReader(String source) {
         this.source = source;
     }
@@ -41,10 +41,9 @@ public class JsonReader {
 
     // EFFECTS: parses workroom from JSON object and returns it
     private WishList parseWishList(JSONObject jsonObject) {
-        String name = jsonObject.getString("name");
-        // THIS NAME IS JUST TO PASS IT IN DON'T WORRY ABOUT IT.
         WishList wl = new WishList();
-        addDemand(wl, jsonObject);
+        addDemands(wl, jsonObject);
+        addRestaurants(wl, jsonObject);
         return wl;
 
     }

@@ -57,11 +57,11 @@ public class Restaurant implements Writable{
     }
 
     
-    public void setDishes(ArrayList<String> dishes) { {
+    public void setDishes(ArrayList<String> dishes) { 
         this.dishes = dishes;
     }
 
-    }
+    
 
     @Override
     public JSONObject toJson() {

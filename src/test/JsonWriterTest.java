@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class JsonWriterTest  extends JsonTest{
 
     @Test
-    void testWriterInvalidFile() {
+    public void testWriterInvalidFile() {
     try {
         WishList wl = new WishList();
         JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
@@ -26,10 +26,10 @@ public class JsonWriterTest  extends JsonTest{
     }
 
     @Test
-    void testWriterEmptyWishList() {
+    public void testWriterEmptyWishList() {
         try {
             WishList wl = new WishList();
-            JsonWriter writer = new JsonWriter("./data/testWriterEmptyWorkroom.json");
+            JsonWriter writer = new JsonWriter("./data/testWriterEmptyWishList.json");
             //WHAT DOES THIS DO?
             writer.open();
             writer.write(wl);
@@ -47,7 +47,7 @@ public class JsonWriterTest  extends JsonTest{
     }
 
     @Test
-    void testWriterGeneralWishList() {
+    public void testWriterGeneralWishList() {
         try {
             WishList wl = new WishList();
             Restaurant testRestaurant1 = new Restaurant("Fiorino", 4.3);
@@ -71,16 +71,24 @@ public class JsonWriterTest  extends JsonTest{
             wl = reader.read();
             List<Restaurant> restaurants = wl.getRestaurants();
             assertEquals(2, restaurants.size());
+
+            //Check that the correct dishes are associated with each restaurant
             List<String> testList = new ArrayList<>();
             testList.add("Scallops");
             testList.add("Lobster Bisque");
+
+            
             List<String> testList1 = new ArrayList<>();
-            testList.add("Fettucine Alfredo");
-            testList.add("Spaghetti");
+            testList1.add("Fettucine Alfredo");
+            testList1.add("Spaghetti");
+
+
             checkRestaurant("Baobei", 4.5, testList, restaurants.get(0));
             checkRestaurant("Fiorino", 4.3, testList1, restaurants.get(1));
             List<Demand> demands = wl.getDemands();
             assertEquals(2, demands.size());
+
+
             checkDemand(testRestaurant1, "Salmon", demands.get(0));
             checkDemand(testRestaurant2, "Burger", demands.get(1));
         } catch (IOException e) {

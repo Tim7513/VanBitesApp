@@ -26,7 +26,7 @@ public class Demand implements Writable{
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("restarant", restaurant);
+        json.put("restaurant", restaurant);
         json.put("dish", dish);
         return json;
     }
