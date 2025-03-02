@@ -1,5 +1,19 @@
 {
-    "restaurants": [],
-    "averageRating": 0, 
-    "demands": []
+    "averageRating": 0,
+    "restaurants": [{
+        "name": "Baobei",
+        "rating": 4.5,
+        "dishes": [
+            "Scallops",
+            "Lobster Bisque"
+        ]
+    }],
+    "demands": [{
+        "dish": "sushi",
+        "restaurant": {
+            "name": "taco bell",
+            "rating": 4,
+            "dishes": []
+        }
+    }]
 }

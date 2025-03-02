@@ -42,8 +42,8 @@ public class JsonReader {
     // EFFECTS: parses workroom from JSON object and returns it
     private WishList parseWishList(JSONObject jsonObject) {
         WishList wl = new WishList();
-        addDemands(wl, jsonObject);
-        addRestaurants(wl, jsonObject);
+        addRestaurants(wl, jsonObject); // Restaurants must exist first
+        addDemands(wl, jsonObject); // Then you can safely add demands
         return wl;
 
     }
@@ -60,7 +60,7 @@ public class JsonReader {
     }
 
     // MODIFIES: wl
-    // EFFECTS: parses Restaurant from JSON object and adds it to wishlist
+    // EFFECTS: parses Restaurant from JSONObject and adds it to wishlist
     private void addRestaurant(WishList wl, JSONObject jsonObject) {
         String name = jsonObject.getString("name");
         double rating = jsonObject.getDouble("rating");
@@ -87,21 +87,33 @@ public class JsonReader {
 
     // MODIFIES: wl
     // EFFECTS: parses demand from JSONObject and adds it to wishlist
-    private void addDemand(WishList wl, JSONObject jsonObject) {
+    public void addDemand(WishList wl, JSONObject jsonObject) {
+        String dish = jsonObject.getString("dish");
         JSONObject restaurantJson = jsonObject.getJSONObject("restaurant");
-
         String name = restaurantJson.getString("name");
         double rating = restaurantJson.getDouble("rating");
-        Restaurant restaurant = new Restaurant(name, rating);
-        JSONArray dishesArray = restaurantJson.getJSONArray("dishes");
-        ArrayList<String> dishes = new ArrayList<>();
-        for (int i = 0; i < dishesArray.length(); i++) {
-            dishes.add(dishesArray.getString(i));
+
+        Restaurant restaurant = findRestaurant(wl, name, rating);
+
+        if (restaurant == null) {
+            restaurant = new Restaurant(name, rating);
+            wl.addRestaurant(restaurant); // Add new restaurant to the wishlist
+            System.out.println("New restaurant added: " + name);
         }
-        restaurant.setDishes(dishes);
-        String dish = jsonObject.getString("dish");
+
         Demand demand = new Demand(restaurant, dish);
         wl.addDemand(demand);
+        System.out.println("Demand added: " + dish + " at " + name);
     }
 
+    // EFFECTS: finds and returns the matching restaurant in wl, or null if not
+    // found
+    public Restaurant findRestaurant(WishList wl, String name, double rating) {
+        for (Restaurant r : wl.getRestaurants()) {
+            if (r.getName().equals(name) && r.getRating() == rating) {
+                return r;
+            }
+        }
+        return null;
+    }
 }

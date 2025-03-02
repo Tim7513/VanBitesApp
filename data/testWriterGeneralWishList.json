@@ -1,29 +1,29 @@
 {
+    "averageRating": 0,
     "restaurants": [
         {
-            "rating": 4.3,
             "name": "Fiorino",
+            "rating": 4.3,
             "dishes": [
                 "Fettucine Alfredo",
                 "Spaghetti"
             ]
         },
         {
-            "rating": 4.5,
             "name": "Baobei",
+            "rating": 4.5,
             "dishes": [
                 "Scallops",
                 "Lobster Bisque"
             ]
         }
     ],
-    "averageRating": 0,
     "demands": [
         {
             "dish": "Spaghetti",
             "restaurant": {
-                "rating": 4.3,
                 "name": "Fiorino",
+                "rating": 4.3,
                 "dishes": [
                     "Fettucine Alfredo",
                     "Spaghetti"
@@ -33,8 +33,8 @@
         {
             "dish": "Scallops",
             "restaurant": {
-                "rating": 4.5,
                 "name": "Baobei",
+                "rating": 4.5,
                 "dishes": [
                     "Scallops",
                     "Lobster Bisque"

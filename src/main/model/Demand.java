@@ -3,7 +3,7 @@ package model;
 import persistence.Writable;
 import org.json.JSONObject;
 
-public class Demand implements Writable{
+public class Demand implements Writable {
     private Restaurant restaurant;
     private String dish;
 
@@ -23,11 +23,12 @@ public class Demand implements Writable{
     public String getDish() {
         return dish;
     }
+    
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("restaurant", restaurant);
         json.put("dish", dish);
+        json.put("restaurant", restaurant.toJson());
         return json;
     }
 }

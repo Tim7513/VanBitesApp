@@ -1,8 +1,14 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import model.*;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
+
 public class WishListTest {
     private WishList testWishList;
     private Restaurant restaurant1;
@@ -17,7 +23,7 @@ public class WishListTest {
     @BeforeEach
     void setup() {
         testWishList = new WishList();
-        restaurant1 = new Restaurant("Mcdonalds",5.0);
+        restaurant1 = new Restaurant("Mcdonalds", 5.0);
         restaurant2 = new Restaurant("KFC", 4.0);
         restaurant3 = new Restaurant("Popeyes", 4.5);
         dish1 = "A";
@@ -26,98 +32,97 @@ public class WishListTest {
         demand1 = new Demand(restaurant1, dish1);
         demand2 = new Demand(restaurant2, dish3);
     }
+
     @Test
     void testConstructor() {
-        ArrayList<Restaurant> testList1 = new ArrayList<>();
-        ArrayList<Demand> testList2 = new ArrayList<>();
-
-        assertEquals(testList1, testWishList.getRestaurants());
-        assertEquals(testList2, testWishList.getDemands());
+        assertTrue(testWishList.getRestaurants().isEmpty());
+        assertTrue(testWishList.getDemands().isEmpty());
+        assertEquals(0, testWishList.getAverageRating());
     }
 
     @Test
-    void testAddRestaraunt() {
-        ArrayList<Restaurant> testList = new ArrayList<>();
-        assertEquals(testList, testWishList.getRestaurants());
+    void testAddRestaurant() {
         testWishList.addRestaurant(restaurant1);
-        testList.add(restaurant1);
-        assertEquals(testList, testWishList.getRestaurants());
-        testList.add(restaurant2);
         testWishList.addRestaurant(restaurant2);
-        assertEquals(testList, testWishList.getRestaurants());
-        testWishList.addRestaurant(restaurant2);
-        assertEquals(testList, testWishList.getRestaurants());
+        testWishList.addRestaurant(restaurant2); // Duplicate (shouldn't add)
 
-
+        assertEquals(2, testWishList.getRestaurants().size());
+        assertTrue(testWishList.getRestaurants().contains(restaurant1));
+        assertTrue(testWishList.getRestaurants().contains(restaurant2));
     }
+
     @Test
     void testRemoveRestaurant() {
-        ArrayList<Restaurant> testList = new ArrayList<>();
-        assertEquals(testList, testWishList.getRestaurants());
+        testWishList.removeRestaurant(restaurant1); // Removing from empty list - hits "do nothing"
+
         testWishList.addRestaurant(restaurant1);
-        testList.add(restaurant1);
-        assertEquals(testList, testWishList.getRestaurants());
-        testList.add(restaurant2);
         testWishList.addRestaurant(restaurant2);
-        assertEquals(testList, testWishList.getRestaurants());
-        testWishList.addRestaurant(restaurant2);
-        assertEquals(testList, testWishList.getRestaurants());
+
         testWishList.removeRestaurant(restaurant2);
-        testList.remove(restaurant2);
-        assertEquals(testList, testWishList.getRestaurants());
-        testList.remove(restaurant1);
+        assertEquals(1, testWishList.getRestaurants().size());
+        assertFalse(testWishList.getRestaurants().contains(restaurant2));
+
         testWishList.removeRestaurant(restaurant1);
-        assertEquals(testList, testWishList.getRestaurants());
-        testWishList.removeRestaurant(restaurant1);
-        assertEquals(testList, testWishList.getRestaurants());
+        assertTrue(testWishList.getRestaurants().isEmpty());
+
+        // Removing something that doesn't exist (edge case)
+        testWishList.removeRestaurant(restaurant3);
+        assertTrue(testWishList.getRestaurants().isEmpty());
     }
+
     @Test
     void testGetAverageRating() {
-        assertEquals(0, testWishList.getAverageRating());
+        assertEquals(0, testWishList.getAverageRating()); // Empty list
+
         testWishList.addRestaurant(restaurant1);
         testWishList.addRestaurant(restaurant2);
-        testWishList.addRestaurant(restaurant3);
-        assertEquals(4.5, testWishList.getAverageRating());
+        assertEquals(4.5, testWishList.getAverageRating()); // (5.0 + 4.0) / 2
     }
+
     @Test
-    void testaddDemand() {
-        ArrayList<Demand> testList = new ArrayList<>();
-        assertEquals(testList, testWishList.getDemands());
+    void testAddDemand() {
         testWishList.addDemand(demand1);
         testWishList.addDemand(demand2);
-        testList.add(demand1);
-        testList.add(demand2);
-        assertEquals(testList, testWishList.getDemands());
-        testWishList.addDemand(demand1);
-        testWishList.addDemand(demand2);
-        testWishList.addDemand(demand1);
-        testWishList.addDemand(demand2);
-        testWishList.addDemand(demand1);
-        testWishList.addDemand(demand1);
-        testWishList.addDemand(demand1);
-        testWishList.addDemand(demand1);
-        assertEquals(testList, testWishList.getDemands());
+        testWishList.addDemand(demand1); // Duplicate (shouldn't add)
+
+        assertEquals(2, testWishList.getDemands().size());
+        assertTrue(testWishList.getDemands().contains(demand1));
+        assertTrue(testWishList.getDemands().contains(demand2));
     }
+
     @Test
     void testRemoveDemand() {
-        ArrayList<Demand> testList = new ArrayList<>();
-        assertEquals(testList, testWishList.getDemands());
+        testWishList.removeDemand(demand1); // Removing from empty list - hits "do nothing"
+
         testWishList.addDemand(demand1);
         testWishList.addDemand(demand2);
-        testList.add(demand1);
-        testList.add(demand2);
-        assertEquals(testList, testWishList.getDemands());
+
+        testWishList.removeDemand(demand2);
+        assertEquals(1, testWishList.getDemands().size());
+        assertFalse(testWishList.getDemands().contains(demand2));
+
         testWishList.removeDemand(demand1);
-        testList.remove(demand1);
-        assertEquals(testList,testWishList.getDemands());
-        testWishList.removeDemand(demand2);
-        testList.remove(demand2);
-        assertEquals(testList,testWishList.getDemands());
-        testWishList.removeDemand(demand2);
-        assertEquals(testList,testWishList.getDemands());
+        assertTrue(testWishList.getDemands().isEmpty());
 
-
+        // Removing something that doesn't exist (edge case)
+        testWishList.removeDemand(new Demand(restaurant3, "Z"));
+        assertTrue(testWishList.getDemands().isEmpty());
     }
 
+    @Test
+    void testToJson() {
+        testWishList.addRestaurant(restaurant1);
+        testWishList.addRestaurant(restaurant2);
+        testWishList.addDemand(demand1);
+        testWishList.addDemand(demand2);
 
+        JSONObject json = testWishList.toJson();
+
+        JSONArray restaurantsArray = json.getJSONArray("restaurants");
+        JSONArray demandsArray = json.getJSONArray("demands");
+
+        assertEquals(2, restaurantsArray.length());
+        assertEquals(2, demandsArray.length());
+        assertEquals(0, json.getDouble("averageRating")); // averageRating field directly stored (not recalculated in toJson)
+    }
 }

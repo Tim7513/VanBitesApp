@@ -1,10 +1,18 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
 import model.*;
+import persistence.*;
 
 public class VanBitesApp {
+    // NEW JSON FIELDS
+    private static final String JSON_STORE = "./data/wishlist.json";
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+
     // CUISINES
     private Cuisine fineDining;
     private Cuisine casualDiner;
@@ -82,12 +90,16 @@ public class VanBitesApp {
 
     // FIELD FOR INPUT
 
-    private Scanner input = new Scanner(System.in);
+    private Scanner input;
     // FIELD FOR FINAL WISHLIST IN APPLICATION
-    private WishList wishlist = new WishList();
+    private WishList wishlist;
 
     // EFFECTS: runs the VanBites application
-    public VanBitesApp() {
+    public VanBitesApp() throws FileNotFoundException {
+        input = new Scanner(System.in);
+        wishlist = new WishList();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runVanBites();
     }
 
@@ -252,6 +264,10 @@ public class VanBitesApp {
             cuisineOperation();
         } else if (command.equals("w")) {
             wishlistOperation();
+        } else if (command.equals("s")) {
+            saveWishList();
+        } else if (command.equals("l")) {
+            loadWishList();
         } else {
             System.out.println("Selection not Valid.");
         }
@@ -265,6 +281,8 @@ public class VanBitesApp {
         System.out.println("\n Select from:");
         System.out.println("\tc -> to choose a cuisine");
         System.out.println("\tw -> view your wishlist of restaurants and demands");
+        System.out.println("\ts -> save wishlist to file");
+        System.out.println("\tl -> load wishlist from file");
         System.out.println("\tq -> to quit the application");
     }
 
@@ -291,15 +309,17 @@ public class VanBitesApp {
 
     }
 
-    //EFFECTS: displays the restaurants name, rating, and dishes for a specific cuisine
+    // EFFECTS: displays the restaurants name, rating, and dishes for a specific
+    // cuisine
     public void displayRestaurants(Cuisine cuisine) {
         for (Restaurant r : cuisine.getRestaurants()) {
             System.out.println("- " + r.getName() + " " + r.getRating() + " " + r.getDishes());
         }
     }
 
-    //MODIFIES: this, wishlist
-    //EFFECTS: runs the application of adding a restaurant within a cuisine to the wishlist
+    // MODIFIES: this, wishlist
+    // EFFECTS: runs the application of adding a restaurant within a cuisine to the
+    // wishlist
     public void specificCuisineOperation(Cuisine cuisine) {
         displayRestaurants(cuisine);
         System.out.println("Type in the Restaurant you wish to add to your WishList!");
@@ -343,18 +363,20 @@ public class VanBitesApp {
         showWishlist();
         specificWishListOperation();
     }
-    
-    //MODIFIES: this, wishlist
-    //EFFECTS: handles the majority of the user interface in the wishlist
+
+    // MODIFIES: this, wishlist
+    // EFFECTS: handles the majority of the user interface in the wishlist
     public void specificWishListOperation() {
-        System.out.println("\n Select from:");
-        System.out.println("\tr -> remove item from wishlist");
+        System.out.println("\tr -> remove restaurant from wishlist");
+        System.out.println("\trd -> remove demand from wishlist");
         System.out.println("\tavg -> see average rating for entire wishlist");
         System.out.println("\td -> Demand a Dish from any Restaurant");
         System.out.println("\th -> Home Page");
         String command = input.nextLine().trim();
         if (command.equals("r")) {
             removeRestaurantFromWishListOperation();
+        } else if (command.equals("rd")) {
+            removeDemandOperation();
         } else if (command.equals("d")) {
             demandDishFromRestaurantOperation();
         } else if (command.equals("avg")) {
@@ -371,8 +393,8 @@ public class VanBitesApp {
 
     }
 
-    //MODIFIES: this, wishlist
-    //Does operation for removing a restaurant from a wishlist
+    // MODIFIES: this, wishlist
+    // Does operation for removing a restaurant from a wishlist
     public void removeRestaurantFromWishListOperation() {
         System.out.println("Type the restaurant you want to remove");
         String command0 = "";
@@ -410,8 +432,9 @@ public class VanBitesApp {
         }
     }
 
-    //MODIFIES: this, wishlist  
-    //EFFECTS: does the operation for creating a demand and adding it onto the wishlist
+    // MODIFIES: this, wishlist
+    // EFFECTS: does the operation for creating a demand and adding it onto the
+    // wishlist
     public void demandDishFromRestaurantOperation() {
         System.out.println("Type in any dish that you want to have!");
         String userDish = input.nextLine().trim();
@@ -433,7 +456,7 @@ public class VanBitesApp {
         runVanBites();
     }
 
-    //EFFECTS: displays the options of cuisines
+    // EFFECTS: displays the options of cuisines
     public void showCuisines() {
         System.out.println("\n Select from:");
         System.out.println("\tfd -> Fine-Dining");
@@ -452,7 +475,7 @@ public class VanBitesApp {
         }
     }
 
-    //EFFECTSL displays the demands that are on the wishlist
+    // EFFECTSL displays the demands that are on the wishlist
     public void displayDemands() {
         System.out.println("Demands on WishList:");
         for (Demand d : wishlist.getDemands()) {
@@ -486,6 +509,57 @@ public class VanBitesApp {
         Demand demand = new Demand(restaurant, dish);
         if (!wishlist.getDemands().contains(demand)) {
             wishlist.addDemand(demand);
+        }
+    }
+
+    // EFFECTS: saves the wishlist to file
+    private void saveWishList() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(wishlist);
+            jsonWriter.close();
+            System.out.println("Saved your wishlist to file: " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unablee to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads wishlist from file
+    private void loadWishList() {
+        try {
+            wishlist = jsonReader.read();
+            System.out.println("Loaded wishlist from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: lets the user remove a specific demand from the wishlist
+    private void removeDemandOperation() {
+        if (wishlist.getDemands().isEmpty()) {
+            System.out.println("No demands to remove!");
+            return;
+        }
+
+        System.out.println("Here are your demands:");
+        for (int i = 0; i < wishlist.getDemands().size(); i++) {
+            Demand demand = wishlist.getDemands().get(i);
+            System.out.println((i + 1) + ": " + demand.getDish() + " at " + demand.getRestaurant().getName());
+        }
+
+        System.out.println("Enter the number of the demand you want to remove:");
+        try {
+            int choice = Integer.parseInt(input.nextLine().trim());
+            if (choice < 1 || choice > wishlist.getDemands().size()) {
+                System.out.println("Invalid choice.");
+            } else {
+                Demand removed = wishlist.getDemands().remove(choice - 1);
+                System.out.println("Removed demand: " + removed.getDish() + " at " + removed.getRestaurant().getName());
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Please enter a number.");
         }
     }
 

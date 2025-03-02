@@ -1,4 +1,5 @@
 package persistence;
+
 import model.*;
 import org.json.JSONObject;
 
@@ -13,7 +14,7 @@ public class JsonWriter {
 
 
     //EFFECTS: constructs writer to write to destination file
-    public JsonWriter (String destination) {
+    public JsonWriter(String destination) {
         this.destination = destination;
     }
     
@@ -26,7 +27,7 @@ public class JsonWriter {
 
     //MODIFIES: this
     //EFFECTS: writes JSON representation of workroom to file
-    public void write (WishList wl) {
+    public void write(WishList wl) {
         JSONObject json = wl.toJson();
         saveToFile(json.toString(TAB));
     }

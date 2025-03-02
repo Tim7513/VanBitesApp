@@ -5,7 +5,7 @@ import java.util.List;
 import persistence.Writable;
 import org.json.JSONObject;
 
-public class Restaurant implements Writable{
+public class Restaurant implements Writable {
     private String name;
     private double rating;
     private ArrayList<String> dishes;

@@ -88,22 +88,29 @@ public class WishList implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("resturants", restaurants);
+        json.put("restaurants", restaurantsToJson());
         json.put("averageRating", averageRating);
-        json.put("demands", demands);
+        json.put("demands", demandsToJson());
         return json;
     }
 
-    private JSONArray thingiesToJson() {
+    //EFFECTS: returns restaurants in this wishlist as a JSON array
+    private JSONArray restaurantsToJson() {
         JSONArray jsonArray = new JSONArray();
+        for (Restaurant r: restaurants) {
+            jsonArray.put(r.toJson());
+        }
 
+        return jsonArray;        
+    }
+
+    //EFFECTS: returns demands in this wishlist as a JSON array
+    private JSONArray demandsToJson() {
+        JSONArray jsonArray = new JSONArray();
         for (Demand d: demands) {
             jsonArray.put(d.toJson());
         }
-        for (Restaurant r: restaurants) {
-            jsonArray.put(r.toJson());
-                }
 
-        return jsonArray;        
+        return jsonArray;
     }
 }
