@@ -1,13 +1,23 @@
 {
     "averageRating": 0,
-    "restaurants": [{
-        "name": "Baobei",
-        "rating": 4.5,
-        "dishes": [
-            "Scallops",
-            "Lobster Bisque"
-        ]
-    }],
+    "restaurants": [
+        {
+            "name": "Baobei",
+            "rating": 4.5,
+            "dishes": [
+                "Scallops",
+                "Lobster Bisque"
+            ]
+        },
+        {
+            "name": "Blue Water Cafe",
+            "rating": 3.7,
+            "dishes": [
+                "Chocolate Cake",
+                "Oysters"
+            ]
+        }
+    ],
     "demands": [{
         "dish": "sushi",
         "restaurant": {

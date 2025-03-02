@@ -42,15 +42,14 @@ public class JsonReader {
     // EFFECTS: parses workroom from JSON object and returns it
     private WishList parseWishList(JSONObject jsonObject) {
         WishList wl = new WishList();
-        addRestaurants(wl, jsonObject); // Restaurants must exist first
-        addDemands(wl, jsonObject); // Then you can safely add demands
+        addRestaurants(wl, jsonObject); 
+        addDemands(wl, jsonObject); 
         return wl;
 
     }
 
     // MODIFIES: wl
     // EFFECTS: parses restaurants from JSON object and adds them to wishlist
-
     private void addRestaurants(WishList wl, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("restaurants");
         for (Object json : jsonArray) {

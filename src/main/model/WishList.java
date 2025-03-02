@@ -85,6 +85,7 @@ public class WishList implements Writable {
         return demands;
     }
     
+    
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

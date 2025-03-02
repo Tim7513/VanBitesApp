@@ -56,7 +56,8 @@ public class Restaurant implements Writable {
         }
     }
 
-    
+    //MODIFIES: this
+    //EFFECTS sets the dishes to the given input
     public void setDishes(ArrayList<String> dishes) { 
         this.dishes = dishes;
     }
