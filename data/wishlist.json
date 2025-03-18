@@ -16,14 +16,42 @@
                 "Chocolate Cake",
                 "Oysters"
             ]
-        }
-    ],
-    "demands": [{
-        "dish": "sushi",
-        "restaurant": {
+        },
+        {
             "name": "taco bell",
             "rating": 4,
             "dishes": []
+        },
+        {
+            "name": "Alouette Bistro",
+            "rating": 4.2,
+            "dishes": [
+                "Steak Frites",
+                "French Onion Soup"
+            ]
+        },
+        {
+            "name": "pizza hut",
+            "rating": 6,
+            "dishes": []
         }
-    }]
+    ],
+    "demands": [
+        {
+            "dish": "sushi",
+            "restaurant": {
+                "name": "taco bell",
+                "rating": 4,
+                "dishes": []
+            }
+        },
+        {
+            "dish": "pizza",
+            "restaurant": {
+                "name": "pizza hut",
+                "rating": 6,
+                "dishes": []
+            }
+        }
+    ]
 }
