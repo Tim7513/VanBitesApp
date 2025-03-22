@@ -7,22 +7,38 @@ import org.json.JSONObject;
 
 public class Restaurant implements Writable {
     private String name;
-    private double rating;
-    private ArrayList<String> dishes;
+    private String rating;
+    private List<String> dishes;
+    private String picture;
+    String cuisine;
 
     //REQUIRES: 0 <= fiveStarRating <= 5
     //EFFECTS: constructs a restaurant with name, fiveStarRating,
     // and an empty list of Dishes.
-    public Restaurant(String name, double rating) {
+    public Restaurant(String name, String rating, String picture, String cuisine) {
         this.name = name;
         this.rating = rating;
         dishes = new ArrayList<>();
+        this.picture = picture;
+        this.cuisine = cuisine;
     }
 
     //EFFECTS: returns the rating of the restaurant
-    public double getRating()  {
+    public String getRating()  {
         
         return rating;
+    }
+
+    public String getPicture() {
+        return this.picture;
+    }
+
+    public void setCuisine(String cuisine) {
+        this.cuisine = cuisine;
+    }
+
+    public String getCuisine() {
+        return cuisine;
     }
         
     
@@ -38,7 +54,7 @@ public class Restaurant implements Writable {
     
     //MODIFIES: this
     //EFFECTS: sets the rating of the restauurant to rating
-    public void setRating(double rating) {
+    public void setRating(String rating) {
         this.rating = rating;
     }
     

@@ -16,7 +16,7 @@ class RestaurantTest {
 
     @BeforeEach
     void setUp() {
-        restaurant = new Restaurant("Olive Garden", 2.3);
+        restaurant = new Restaurant("Olive Garden", "2.3", "", "");
         dish1 = "Spaghetti";
         dish2 = "Lasagna";
         dish3 = "Breadsticks";
@@ -37,7 +37,7 @@ class RestaurantTest {
 
     @Test
     void testSetRating() {
-        restaurant.setRating(4.4);
+        restaurant.setRating("4.4");
         assertEquals(4.4, restaurant.getRating());
     }
 

@@ -1,4 +1,4 @@
-package ui;
+package UI_Swing;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -8,10 +8,25 @@ import model.*;
 import persistence.*;
 
 public class VanBitesApp {
-    // NEW JSON FIELDS
-    private static final String JSON_STORE = "./data/wishlist.json";
+
+    //NEW JSON RESTAURANTS
+    
+    public static final String JSON_STORE = "./data/wishlist.json";
+    public static final String JSON_JAPANESE_RESTAURANTS_PATH =  "./data/japaneseRestaurants.json";
+    public static final String JSON_FINEDINING_RESTAURANTS_PATH = "./data/fineDiningRestaurants";
+    public static final String JAPANESE_CATEGORY = "japanese";
+    public static final String FINEDINING_CATEGORY = "finedining";
+
+    //NEW Suggested Restaurants stuff
+    private SuggestedRestaurantsWorkroom japaneseRestaurants;
+    private SuggestedRestaurantsWorkroom fineDiningRestaurants;
+    private JsonSuggestedRestaurantsReader jsonSuggestedListReader;
+    
+    
+
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
+
 
     // CUISINES
     private Cuisine fineDining;
@@ -95,12 +110,16 @@ public class VanBitesApp {
     private WishList wishlist;
 
     // EFFECTS: runs the VanBites application
-    public VanBitesApp() throws FileNotFoundException {
+    public VanBitesApp() {
         input = new Scanner(System.in);
         wishlist = new WishList();
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
         runVanBites();
+    }
+
+    public WishList getWishList() {
+        return wishlist;
     }
 
     // MODIFIES: this
@@ -110,22 +129,22 @@ public class VanBitesApp {
         casualDiner = new Cuisine("Casual-Diner");
         chineseAmerican = new Cuisine("Chinese-American");
         japanese = new Cuisine("Japanese");
-        baoBei = new Restaurant("Baobei", 4.5);
-        mott32Vancouver = new Restaurant("Mott 32 Vancouver", 4.4);
-        laoCai = new Restaurant("LaoCai", 3.4);
-        jadeDynasty = new Restaurant("Jade Dynasty", 3.9);
-        alouetteBistro = new Restaurant("Alouette Bistro", 4.2);
-        blackAndBlue = new Restaurant("Black + Blue", 4.1);
-        blueWaterCafe = new Restaurant("Blue Water Cafe", 3.7);
-        fiveSailsRestaurant = new Restaurant("Baobei", 4.5);
-        miku = new Restaurant("Miku", 5.0);
-        sushiBarMaumi = new Restaurant("Sushi Bar Maumi", 4.9);
-        yuwa = new Restaurant("Yuwa", 4.5);
-        masayoshi = new Restaurant("Masayoshi", 3.5);
-        theKegSteakHouse = new Restaurant("The Keg SteakHouse", 4.8);
-        fiorino = new Restaurant("Fiorino", 4.3);
-        theGreekGastown = new Restaurant("The Greek Gastown", 4.4);
-        calabashBistro = new Restaurant("Calabash Bistro", 3.8);
+        baoBei = new Restaurant("Baobei", "4.5", "", "");
+        mott32Vancouver = new Restaurant("Mott 32 Vancouver", "4.4", "", "");
+        laoCai = new Restaurant("LaoCai", "3.4", "", "");
+        jadeDynasty = new Restaurant("Jade Dynasty", "3.9", "", "");
+        alouetteBistro = new Restaurant("Alouette Bistro", "4.2", "", "");
+        blackAndBlue = new Restaurant("Black + Blue", "4.1", "","");
+        blueWaterCafe = new Restaurant("Blue Water Cafe", "3.7", "", "");
+        fiveSailsRestaurant = new Restaurant("Baobei", "4.5", "", "");
+        miku = new Restaurant("Miku", "5.0", "", "");
+        sushiBarMaumi = new Restaurant("Sushi Bar Maumi", "4.9", "", "");
+        yuwa = new Restaurant("Yuwa", "4.5", "", "");
+        masayoshi = new Restaurant("Masayoshi", "3.5", "", "");
+        theKegSteakHouse = new Restaurant("The Keg SteakHouse", "4.8", "", "");
+        fiorino = new Restaurant("Fiorino", "4.3", "", "");
+        theGreekGastown = new Restaurant("The Greek Gastown", "4.4", "", "");
+        calabashBistro = new Restaurant("Calabash Bistro", "3.8", "", "");
     }
 
     // MODIFIES: this
@@ -257,6 +276,16 @@ public class VanBitesApp {
 
     }
 
+    public SuggestedRestaurantsWorkroom getJapaneseRoom() {
+        return japaneseRestaurants;
+    }
+
+    public SuggestedRestaurantsWorkroom getFineDiningRoom() {
+        return japaneseRestaurants;
+    }
+
+    
+
     // MODIFIES: this
     // EFFECTS: processes user command
     public void handleCommand(String command) {
@@ -380,7 +409,7 @@ public class VanBitesApp {
         } else if (command.equals("d")) {
             demandDishFromRestaurantOperation();
         } else if (command.equals("avg")) {
-            System.out.println("The Average Rating For the WishList is: " + wishlist.getAverageRating());
+          
             System.out.println("\nType h to go home page");
             String command2 = "";
             while (!command2.equals("h")) {
@@ -442,8 +471,7 @@ public class VanBitesApp {
         String userRestaurantName = input.nextLine().trim();
         System.out.println("Provide a Five-Star Rating for this real OR hypothetical restaurant");
         String userRestaurantRating = input.nextLine().trim();
-        double userRestaurantRatingDouble = Double.parseDouble(userRestaurantRating);
-        Restaurant userRestaurant = new Restaurant(userRestaurantName, userRestaurantRatingDouble);
+        Restaurant userRestaurant = new Restaurant(userRestaurantName, userRestaurantRating, "", "");
         demandDish(userDish, userRestaurant);
 
         System.out.println("Congratulations! You've added a demand to your WishList!");
@@ -513,7 +541,7 @@ public class VanBitesApp {
     }
 
     // EFFECTS: saves the wishlist to file
-    private void saveWishList() {
+    public void saveWishList() {
         try {
             jsonWriter.open();
             jsonWriter.write(wishlist);
@@ -526,7 +554,7 @@ public class VanBitesApp {
 
     // MODIFIES: this
     // EFFECTS: loads wishlist from file
-    private void loadWishList() {
+    public void loadWishList() {
         try {
             wishlist = jsonReader.read();
             System.out.println("Loaded wishlist from " + JSON_STORE);
@@ -537,7 +565,7 @@ public class VanBitesApp {
 
     // MODIFIES: this
     // EFFECTS: lets the user remove a specific demand from the wishlist
-    private void removeDemandOperation() {
+    public void removeDemandOperation() {
         if (wishlist.getDemands().isEmpty()) {
             System.out.println("No demands to remove!");
             return;

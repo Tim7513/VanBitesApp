@@ -62,11 +62,11 @@ public class JsonWriterTest extends JsonTest {
     public void testWriterGeneralWishList() {
         try {
             WishList wl = new WishList();
-            Restaurant r1 = new Restaurant("Fiorino", 4.3);
+            Restaurant r1 = new Restaurant("Fiorino", "4.3", "'", "");
             r1.addDish("Fettucine Alfredo");
             r1.addDish("Spaghetti");
 
-            Restaurant r2 = new Restaurant("Baobei", 4.5);
+            Restaurant r2 = new Restaurant("Baobei", "4.5", "", "");
             r2.addDish("Scallops");
             r2.addDish("Lobster Bisque");
 
@@ -82,7 +82,6 @@ public class JsonWriterTest extends JsonTest {
             JsonReader reader = new JsonReader(TEST_FILE);
             wl = reader.read();
 
-            assertEquals(4.4, wl.getAverageRating());  // Check if the average rating is correctly calculated
             List<Restaurant> restaurants = wl.getRestaurants();
             assertEquals(2, restaurants.size());  // Check if the correct number of restaurants are added
 
@@ -124,7 +123,7 @@ public class JsonWriterTest extends JsonTest {
             }
 
             WishList wl = new WishList();
-            wl.addRestaurant(new Restaurant("Test Restaurant", 4.2));
+            wl.addRestaurant(new Restaurant("Test Restaurant", "4.2", "", ""));
             wl.addDemand(new Demand(wl.getRestaurants().get(0), "Test Dish"));
 
             writer.open();

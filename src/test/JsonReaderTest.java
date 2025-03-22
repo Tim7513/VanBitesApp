@@ -41,7 +41,6 @@ public class JsonReaderTest extends JsonTest {
             List<String> stubList = new ArrayList<>();
             assertEquals(stubList, wl.getDemands());
             assertEquals(stubList, wl.getRestaurants());
-            assertEquals(0, wl.getAverageRating());
         } catch (IOException e) {
             fail("Couldn't read from file");
         }
@@ -52,7 +51,6 @@ public class JsonReaderTest extends JsonTest {
         JsonReader reader = new JsonReader("./data/testReaderGeneralWishList.json");
         try {
             WishList wl = reader.read();
-            assertEquals(4.4, wl.getAverageRating()); // Example average — adjust if needed
             List<Restaurant> restaurants = wl.getRestaurants();
             assertEquals(2, restaurants.size());
 
@@ -80,7 +78,6 @@ public class JsonReaderTest extends JsonTest {
             WishList wl = reader.read();
             assertEquals(0, wl.getDemands().size());
             assertEquals(0, wl.getRestaurants().size());
-            assertEquals(0, wl.getAverageRating());
         } catch (IOException e) {
             // exception is supposed to be caught
         }
@@ -207,12 +204,12 @@ public class JsonReaderTest extends JsonTest {
     void testFindRestaurantNotFound() {
         // Create a wishlist with a single restaurant
         WishList wl = new WishList();
-        Restaurant existingRestaurant = new Restaurant("Fiorino", 4.3);
+        Restaurant existingRestaurant = new Restaurant("Fiorino", "4.3", "", "");
         wl.addRestaurant(existingRestaurant);
 
         // Try to find a restaurant with different name and rating
         JsonReader reader = new JsonReader("");
-        Restaurant foundRestaurant = reader.findRestaurant(wl, "Nonexistent", 4.3);
+        Restaurant foundRestaurant = reader.findRestaurant(wl, "Nonexistent", "4.3");
         assertNull(foundRestaurant); // The restaurant should not be found, so it should return null
     }
 
@@ -220,12 +217,12 @@ public class JsonReaderTest extends JsonTest {
     void testFindRestaurantFound() {
         // Create a wishlist with a single restaurant
         WishList wl = new WishList();
-        Restaurant existingRestaurant = new Restaurant("Fiorino", 4.3);
+        Restaurant existingRestaurant = new Restaurant("Fiorino", "4.3", "", "");
         wl.addRestaurant(existingRestaurant);
 
         // Try to find the restaurant by name and rating
         JsonReader reader = new JsonReader("");
-        Restaurant foundRestaurant = reader.findRestaurant(wl, "Fiorino", 4.3);
+        Restaurant foundRestaurant = reader.findRestaurant(wl, "Fiorino", "4.3");
         assertNotNull(foundRestaurant); // The restaurant should be found
         assertEquals("Fiorino", foundRestaurant.getName());
         assertEquals(4.3, foundRestaurant.getRating());
@@ -259,11 +256,11 @@ public class JsonReaderTest extends JsonTest {
     void testFindRestaurantWithSameNameDifferentRating() {
         // Given: A wishlist with a restaurant having a specific name and rating
         WishList wl = new WishList();
-        Restaurant existingRestaurant = new Restaurant("Fiorino", 4.5);
+        Restaurant existingRestaurant = new Restaurant("Fiorino", "4.5", "", "");
         wl.addRestaurant(existingRestaurant);
 
         JsonReader reader = new JsonReader("");
-        Restaurant foundRestaurant = reader.findRestaurant(wl, "Fiorino", 4.3);
+        Restaurant foundRestaurant = reader.findRestaurant(wl, "Fiorino", "4.3");
 
         assertNull(foundRestaurant);
     }
@@ -291,7 +288,7 @@ public class JsonReaderTest extends JsonTest {
             List<Restaurant> restaurants = wl.getRestaurants();
             assertEquals(1, restaurants.size()); // Ensure one restaurant is added
             assertEquals("Burger Palace", restaurants.get(0).getName());
-            assertEquals(4.2, restaurants.get(0).getRating(), 0.01);
+            assertEquals("4.2", restaurants.get(0).getRating());
 
 
             String expectedOutput = "New restaurant added: Burger Palace\n";

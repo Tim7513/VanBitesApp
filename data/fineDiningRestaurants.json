@@ -1,0 +1,26 @@
+{"restaurants": [
+    {
+        "name": "Alouette Bistro",
+        "rating": "4.2",
+        "dishes": ["Steak Frites", "French Onion Soup"],
+        "picture": "alouetteBistroImage.jpg"
+    },
+    {
+        "name": "Black and Blue",
+        "rating": "4.1",
+        "dishes": ["Tenderloin", "Strip-loin"],
+        "picture": "blackAndBlueImage.jpg"
+    },
+    {
+        "name": "Blue Water Cafe",
+        "rating": "3.7",
+        "dishes": ["Chocolate Cake", "Oysters"],
+        "picture": "blueWaterCafeImage.jpg"
+    },
+    {
+        "name": "FiveSailsRestaurant",
+        "rating": "4.5",
+        "dishes": ["Scallops", "Lobster Bisque"],
+        "picture": "fiveSailsRestaurantImage"
+    }
+]}

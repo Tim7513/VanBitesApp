@@ -29,7 +29,7 @@ public class JsonReader {
     }
 
     // EFFECTS: reads source file as string and returns it
-    private String readFile(String source) throws IOException { // PRIVATE! MUST USE!
+    protected String readFile(String source) throws IOException { // PRIVATE! MUST USE!
         StringBuilder contentBuilder = new StringBuilder();
 
         try (Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
@@ -50,27 +50,27 @@ public class JsonReader {
 
     // MODIFIES: wl
     // EFFECTS: parses restaurants from JSON object and adds them to wishlist
-    private void addRestaurants(WishList wl, JSONObject jsonObject) {
-        JSONArray jsonArray = jsonObject.getJSONArray("restaurants");
-        for (Object json : jsonArray) {
-            JSONObject nextRestaurant = (JSONObject) json;
-            addRestaurant(wl, nextRestaurant);
+    protected void addRestaurants(Object wl, JSONObject jsonObject) {
+            JSONArray jsonArray = jsonObject.getJSONArray("restaurants");
+            for (Object json : jsonArray) {
+                JSONObject nextRestaurant = (JSONObject) json;
+                addRestaurant(wl, nextRestaurant);
         }
     }
 
     // MODIFIES: wl
     // EFFECTS: parses Restaurant from JSONObject and adds it to wishlist
-    private void addRestaurant(WishList wl, JSONObject jsonObject) {
-        String name = jsonObject.getString("name");
-        double rating = jsonObject.getDouble("rating");
-        JSONArray dishes = jsonObject.getJSONArray("dishes");
-        Restaurant restaurant = new Restaurant(name, rating);
-        ArrayList<String> arrayList = new ArrayList<>();
-        for (int i = 0; i < dishes.length(); i++) {
-            arrayList.add(dishes.getString(i)); // Extract and add each string
-        }
-        restaurant.setDishes(arrayList);
-        wl.addRestaurant(restaurant);
+    private void addRestaurant(Object wr, JSONObject jsonObject) {
+            String name = jsonObject.getString("name");
+            String rating = jsonObject.getString("rating");
+            JSONArray dishes = jsonObject.getJSONArray("dishes");
+            Restaurant restaurant = new Restaurant(name, rating, "", "");
+            ArrayList<String> arrayList = new ArrayList<>();
+            for (int i = 0; i < dishes.length(); i++) {
+                arrayList.add(dishes.getString(i)); // Extract and add each string
+            }
+            restaurant.setDishes(arrayList);
+            ((WishList) wr).addRestaurant(restaurant);
 
     }
 
@@ -90,12 +90,12 @@ public class JsonReader {
         String dish = jsonObject.getString("dish");
         JSONObject restaurantJson = jsonObject.getJSONObject("restaurant");
         String name = restaurantJson.getString("name");
-        double rating = restaurantJson.getDouble("rating");
+        String rating = restaurantJson.getString("rating");
 
         Restaurant restaurant = findRestaurant(wl, name, rating);
 
         if (restaurant == null) {
-            restaurant = new Restaurant(name, rating);
+            restaurant = new Restaurant(name, rating, "", "");
             wl.addRestaurant(restaurant); // Add new restaurant to the wishlist
             System.out.println("New restaurant added: " + name);
         }
@@ -107,7 +107,7 @@ public class JsonReader {
 
     // EFFECTS: finds and returns the matching restaurant in wl, or null if not
     // found
-    public Restaurant findRestaurant(WishList wl, String name, double rating) {
+    public Restaurant findRestaurant(WishList wl, String name, String rating) {
         for (Restaurant r : wl.getRestaurants()) {
             if (r.getName().equals(name) && r.getRating() == rating) {
                 return r;

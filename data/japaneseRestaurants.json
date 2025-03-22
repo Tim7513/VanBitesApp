@@ -1,0 +1,26 @@
+{"restaurants": [
+    {
+        "name": "Miku",
+        "rating": "5.0",
+        "dishes": ["Miso Soup", "Sashimi Playyer"],
+        "picture": "mikuImage.jpg"
+    },
+    {
+        "name": "Sushi Bar Maumi",
+        "rating": "4.9",
+        "dishes": ["Tamago", "Saba Mackerel"],
+        "picture": "sushiBarMaumi.jpg"
+    },
+    {
+        "name": "Yuwa",
+        "rating": "4.5",
+        "dishes": ["Sockeye Salmon", "Duck Udon"],
+        "picture": "yuwaImage.jpg"
+    },
+    {
+        "name": "Masayoshi",
+        "rating": "3.5",
+        "dishes": ["Smoked Fish", "Bluefin Tuna"],
+        "picture": "masayoshiImage.jpg"
+    }
+]}

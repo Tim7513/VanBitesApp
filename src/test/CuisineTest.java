@@ -18,9 +18,9 @@ class CuisineTest {
     @BeforeEach
     void setUp() {
         cuisine = new Cuisine("Canadian");
-        restaurant1 = new Restaurant("Mcdonalds", 5.0);
-        restaurant2 = new Restaurant("KFC", 4.0);
-        restaurant3 = new Restaurant("Popeyes", 4.5);
+        restaurant1 = new Restaurant("Mcdonalds", "5.0", "", "");
+        restaurant2 = new Restaurant("KFC", "4.0", "", "");
+        restaurant3 = new Restaurant("Popeyes", "4.5", "", "");
     }
 
     @Test

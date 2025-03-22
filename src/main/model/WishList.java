@@ -10,13 +10,11 @@ import persistence.Writable;
 
 public class WishList implements Writable {
     private ArrayList<Restaurant> restaurants;
-    private double averageRating;
     private ArrayList<Demand> demands;
 
     // EFFECTS: constructs a Wishlist object with an empty listOfRestaurants
     // and the averageRating set to 0
     public WishList() {
-        averageRating = 0;
         restaurants = new ArrayList<>();
         demands = new ArrayList<>();
 
@@ -64,21 +62,7 @@ public class WishList implements Writable {
         }
     }
 
-    // EFFECTS: gets the average rating of all the restaurants in
-    // the wishlist.
-    public double getAverageRating() {
-        if (restaurants.isEmpty()) {
-            return 0;
-        }
-        double sum = 0;
-        double length = 0;
-        for (Restaurant r : restaurants) {
-            sum += r.getRating();
-            length++;
-        }
-        double result = sum / length;
-        return result;
-    }
+    
 
     // EFFECTS: getting all of the demands on the wishlist.
     public List<Demand> getDemands() {
@@ -90,7 +74,6 @@ public class WishList implements Writable {
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("restaurants", restaurantsToJson());
-        json.put("averageRating", averageRating);
         json.put("demands", demandsToJson());
         return json;
     }
@@ -113,5 +96,13 @@ public class WishList implements Writable {
         }
 
         return jsonArray;
+    }
+
+    public boolean contains(Restaurant r) {
+        return restaurants.contains(r);
+    }
+
+    public void add(Restaurant r) {
+        restaurants.add(r);
     }
 }
