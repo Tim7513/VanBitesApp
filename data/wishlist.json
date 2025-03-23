@@ -1,14 +1,4 @@
 {
-    "restaurants": [{
-        "name": "Black+Blue",
-        "rating": "4.4",
-        "dishes": [
-            "Wagyu Steak",
-            "Seafood Platter"
-        ]
-    }],
-    "demands": [{
-        "dish": "adf",
-        "restaurant": "asdf"
-    }]
+    "restaurants": [],
+    "demands": []
 }
