@@ -818,7 +818,7 @@ public class RestaurantApp extends JFrame {
         }
     }
 
-    // Show the user interface for generating an arbitrary cuisine
+    //EFFECTS: Show the user interface for generating an arbitrary cuisine
     private void showDemandInterface() {
         mainFrame.getContentPane().removeAll();
 

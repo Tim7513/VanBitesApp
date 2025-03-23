@@ -83,6 +83,7 @@ public class Restaurant implements Writable {
         json.put("name", name);
         json.put("rating", rating);
         json.put("dishes", dishes);
+        json.put("picture", picture);
         return json;
     }
 
