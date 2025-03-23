@@ -51,26 +51,26 @@ public class JsonReader {
     // MODIFIES: wl
     // EFFECTS: parses restaurants from JSON object and adds them to wishlist
     protected void addRestaurants(Object wl, JSONObject jsonObject) {
-            JSONArray jsonArray = jsonObject.getJSONArray("restaurants");
-            for (Object json : jsonArray) {
-                JSONObject nextRestaurant = (JSONObject) json;
-                addRestaurant(wl, nextRestaurant);
+        JSONArray jsonArray = jsonObject.getJSONArray("restaurants");
+        for (Object json : jsonArray) {
+            JSONObject nextRestaurant = (JSONObject) json;
+            addRestaurant(wl, nextRestaurant);
         }
     }
 
     // MODIFIES: wl
     // EFFECTS: parses Restaurant from JSONObject and adds it to wishlist
     private void addRestaurant(Object wr, JSONObject jsonObject) {
-            String name = jsonObject.getString("name");
-            String rating = jsonObject.getString("rating");
-            JSONArray dishes = jsonObject.getJSONArray("dishes");
-            Restaurant restaurant = new Restaurant(name, rating, "", "");
-            ArrayList<String> arrayList = new ArrayList<>();
-            for (int i = 0; i < dishes.length(); i++) {
-                arrayList.add(dishes.getString(i)); // Extract and add each string
-            }
-            restaurant.setDishes(arrayList);
-            ((WishList) wr).addRestaurant(restaurant);
+        String name = jsonObject.getString("name");
+        String rating = jsonObject.getString("rating");
+        JSONArray dishes = jsonObject.getJSONArray("dishes");
+        Restaurant restaurant = new Restaurant(name, rating, "", "");
+        ArrayList<String> arrayList = new ArrayList<>();
+        for (int i = 0; i < dishes.length(); i++) {
+            arrayList.add(dishes.getString(i)); // Extract and add each string
+        }
+        restaurant.setDishes(arrayList);
+        ((WishList) wr).addRestaurant(restaurant);
 
     }
 
@@ -93,10 +93,10 @@ public class JsonReader {
         // Check if the restaurant is a complex object or just a string
 
             // New format - restaurant is stored as a string
-            restaurantName = jsonObject.getString("restaurant");
-            Demand demand = new Demand(restaurantName, dish);
-            wl.addDemand(demand);
-            System.out.println("Demand added: " + dish + " at " + restaurantName);
+        restaurantName = jsonObject.getString("restaurant");
+        Demand demand = new Demand(restaurantName, dish);
+        wl.addDemand(demand);
+        System.out.println("Demand added: " + dish + " at " + restaurantName);
         
     }
 

@@ -17,4 +17,17 @@ that are open in Vancouver.
 - As a user, I want to be able to remove a restaurant from my wishlist of restaurants.
 - As a user, when I go to the wishlist from the application menu, I want to want to be reminded to save my wishlist to file **and** have the **option** to do so.
 - As a user, when I start the application, I want to be given the option to load my wishlist from file.
+
+**Instructions for End User**
+
+-  You can generate the first required action related to the user story "adding multiple X's to a Y" by: 
+  add a restaurant to the wishlist by clicking the "add to wishlist" button on the restaurant panel
+- You can generate the second required action related to the user story "adding multiple X's to a Y" by: 
+add a demand to the wishlist by clicking "Create an arbitrary demand" button
+- You can generate the first related action by:
+To remove demand or restaurant, click on the "remove from wishlist" button
+- You can generate the second related action by:
+There will be buttons on the top of the wishlist to only show restaurants or demands, click on those accordingly
+- The visual component is the images that are associated with the restaurants
+- Saving and loading the application will be prompted automatically, and just choose between whether or not you want to save or load it.
  
