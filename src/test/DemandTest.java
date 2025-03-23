@@ -17,14 +17,14 @@ public class DemandTest {
         testDish1 = "Macaroni and Cheese";
         testRestaurant = new Restaurant("KFC", "1.5", "", "");
         testRestaurant1 = new Restaurant("Burger King", "1.6", "", "");
-        testDemand = new Demand(testRestaurant, testDish);
+        testDemand = new Demand(testRestaurant.getName(), testDish);
 
     }
 
     @Test
     void testConstructor() {
         assertEquals(testDish, testDemand.getDish());
-        assertEquals(testRestaurant, testDemand.getRestaurant());
+        assertEquals(testRestaurant.getName(), testDemand.getRestaurant());
    
 }
 }

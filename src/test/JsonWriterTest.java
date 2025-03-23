@@ -72,8 +72,8 @@ public class JsonWriterTest extends JsonTest {
 
             wl.addRestaurant(r1);
             wl.addRestaurant(r2);
-            wl.addDemand(new Demand(r1, "Spaghetti"));
-            wl.addDemand(new Demand(r2, "Scallops"));
+            wl.addDemand(new Demand(r1.getName(), "Spaghetti"));
+            wl.addDemand(new Demand(r2.getName(), "Scallops"));
 
             writer.open();
             writer.write(wl);
@@ -85,8 +85,8 @@ public class JsonWriterTest extends JsonTest {
             List<Restaurant> restaurants = wl.getRestaurants();
             assertEquals(2, restaurants.size());  // Check if the correct number of restaurants are added
 
-            checkRestaurant("Fiorino", 4.3, List.of("Fettucine Alfredo", "Spaghetti"), restaurants.get(0));
-            checkRestaurant("Baobei", 4.5, List.of("Scallops", "Lobster Bisque"), restaurants.get(1));
+            checkRestaurant("Fiorino", "4.3", List.of("Fettucine Alfredo", "Spaghetti"), restaurants.get(0));
+            checkRestaurant("Baobei", "4.5", List.of("Scallops", "Lobster Bisque"), restaurants.get(1));
 
             List<Demand> demands = wl.getDemands();
             assertEquals(2, demands.size());  // Check if the correct number of demands are added
@@ -124,7 +124,7 @@ public class JsonWriterTest extends JsonTest {
 
             WishList wl = new WishList();
             wl.addRestaurant(new Restaurant("Test Restaurant", "4.2", "", ""));
-            wl.addDemand(new Demand(wl.getRestaurants().get(0), "Test Dish"));
+            wl.addDemand(new Demand(wl.getRestaurants().get(0).getName(), "Test Dish"));
 
             writer.open();
             writer.write(wl);

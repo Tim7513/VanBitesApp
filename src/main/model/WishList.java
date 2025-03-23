@@ -102,7 +102,5 @@ public class WishList implements Writable {
         return restaurants.contains(r);
     }
 
-    public void add(Restaurant r) {
-        restaurants.add(r);
-    }
+
 }

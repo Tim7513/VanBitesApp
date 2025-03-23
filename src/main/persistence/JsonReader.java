@@ -88,21 +88,16 @@ public class JsonReader {
     // EFFECTS: parses demand from JSONObject and adds it to wishlist
     public void addDemand(WishList wl, JSONObject jsonObject) {
         String dish = jsonObject.getString("dish");
-        JSONObject restaurantJson = jsonObject.getJSONObject("restaurant");
-        String name = restaurantJson.getString("name");
-        String rating = restaurantJson.getString("rating");
+        String restaurantName;
+        
+        // Check if the restaurant is a complex object or just a string
 
-        Restaurant restaurant = findRestaurant(wl, name, rating);
-
-        if (restaurant == null) {
-            restaurant = new Restaurant(name, rating, "", "");
-            wl.addRestaurant(restaurant); // Add new restaurant to the wishlist
-            System.out.println("New restaurant added: " + name);
-        }
-
-        Demand demand = new Demand(restaurant, dish);
-        wl.addDemand(demand);
-        System.out.println("Demand added: " + dish + " at " + name);
+            // New format - restaurant is stored as a string
+            restaurantName = jsonObject.getString("restaurant");
+            Demand demand = new Demand(restaurantName, dish);
+            wl.addDemand(demand);
+            System.out.println("Demand added: " + dish + " at " + restaurantName);
+        
     }
 
     // EFFECTS: finds and returns the matching restaurant in wl, or null if not

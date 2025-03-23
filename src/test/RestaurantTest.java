@@ -25,7 +25,7 @@ class RestaurantTest {
     @Test
     void testConstructor() {
         assertEquals("Olive Garden", restaurant.getName());
-        assertEquals(2.3, restaurant.getRating());
+        assertEquals("2.3", restaurant.getRating());
         assertTrue(restaurant.getDishes().isEmpty());
     }
 
@@ -38,7 +38,7 @@ class RestaurantTest {
     @Test
     void testSetRating() {
         restaurant.setRating("4.4");
-        assertEquals(4.4, restaurant.getRating());
+        assertEquals("4.4", restaurant.getRating());
     }
 
     @Test

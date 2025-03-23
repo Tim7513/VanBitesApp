@@ -1,4 +1,4 @@
-package UI_Swing;
+package Old_UI;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -18,9 +18,7 @@ public class VanBitesApp {
     public static final String FINEDINING_CATEGORY = "finedining";
 
     //NEW Suggested Restaurants stuff
-    private SuggestedRestaurantsWorkroom japaneseRestaurants;
-    private SuggestedRestaurantsWorkroom fineDiningRestaurants;
-    private JsonSuggestedRestaurantsReader jsonSuggestedListReader;
+  
     
     
 
@@ -276,13 +274,8 @@ public class VanBitesApp {
 
     }
 
-    public SuggestedRestaurantsWorkroom getJapaneseRoom() {
-        return japaneseRestaurants;
-    }
 
-    public SuggestedRestaurantsWorkroom getFineDiningRoom() {
-        return japaneseRestaurants;
-    }
+  
 
     
 
@@ -472,10 +465,10 @@ public class VanBitesApp {
         System.out.println("Provide a Five-Star Rating for this real OR hypothetical restaurant");
         String userRestaurantRating = input.nextLine().trim();
         Restaurant userRestaurant = new Restaurant(userRestaurantName, userRestaurantRating, "", "");
-        demandDish(userDish, userRestaurant);
+        
 
         System.out.println("Congratulations! You've added a demand to your WishList!");
-        displayDemands();
+        
         System.out.println("\n Type h to go to the home page.");
         String command2 = input.nextLine().trim();
         while (!command2.equals("h")) {
@@ -503,19 +496,11 @@ public class VanBitesApp {
         }
     }
 
-    // EFFECTSL displays the demands that are on the wishlist
-    public void displayDemands() {
-        System.out.println("Demands on WishList:");
-        for (Demand d : wishlist.getDemands()) {
-            System.out.println("- " + d.getDish() + " from " + d.getRestaurant().getName());
-        }
-
-    }
-
+    
     // EFFECTS: displays wishlist of restaurants, and demands
     public void showWishlist() {
         displayRestaurantsWishList();
-        displayDemands();
+      
 
     }
 
@@ -531,14 +516,7 @@ public class VanBitesApp {
         wishlist.removeRestaurant(restaurant);
     }
 
-    // MODIFIES: this, wishlist
-    // EFFECTS: demands a dish onto the wishlist
-    public void demandDish(String dish, Restaurant restaurant) {
-        Demand demand = new Demand(restaurant, dish);
-        if (!wishlist.getDemands().contains(demand)) {
-            wishlist.addDemand(demand);
-        }
-    }
+   
 
     // EFFECTS: saves the wishlist to file
     public void saveWishList() {
@@ -574,7 +552,7 @@ public class VanBitesApp {
         System.out.println("Here are your demands:");
         for (int i = 0; i < wishlist.getDemands().size(); i++) {
             Demand demand = wishlist.getDemands().get(i);
-            System.out.println((i + 1) + ": " + demand.getDish() + " at " + demand.getRestaurant().getName());
+        
         }
 
         System.out.println("Enter the number of the demand you want to remove:");
@@ -584,7 +562,7 @@ public class VanBitesApp {
                 System.out.println("Invalid choice.");
             } else {
                 Demand removed = wishlist.getDemands().remove(choice - 1);
-                System.out.println("Removed demand: " + removed.getDish() + " at " + removed.getRestaurant().getName());
+                
             }
         } catch (NumberFormatException e) {
             System.out.println("Invalid input. Please enter a number.");

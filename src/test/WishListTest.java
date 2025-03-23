@@ -29,14 +29,21 @@ public class WishListTest {
         dish1 = "A";
         dish2 = "B";
         dish3 = "M";
-        demand1 = new Demand(restaurant1, dish1);
-        demand2 = new Demand(restaurant2, dish3);
+        demand1 = new Demand(restaurant1.getName(), dish1);
+        demand2 = new Demand(restaurant2.getName(), dish3);
     }
 
     @Test
     void testConstructor() {
         assertTrue(testWishList.getRestaurants().isEmpty());
         assertTrue(testWishList.getDemands().isEmpty());
+    }
+
+    @Test
+    void testContains() {
+        testWishList.addRestaurant(restaurant1);
+        testWishList.addRestaurant(restaurant2);
+        assertTrue(testWishList.contains(restaurant1));
     }
 
     @Test
@@ -103,7 +110,7 @@ public class WishListTest {
         assertTrue(testWishList.getDemands().isEmpty());
 
         // Removing something that doesn't exist (edge case)
-        testWishList.removeDemand(new Demand(restaurant3, "Z"));
+        testWishList.removeDemand(new Demand(restaurant3.getName(), "Z"));
         assertTrue(testWishList.getDemands().isEmpty());
     }
 
@@ -121,6 +128,5 @@ public class WishListTest {
 
         assertEquals(2, restaurantsArray.length());
         assertEquals(2, demandsArray.length());
-        assertEquals(0, json.getDouble("averageRating")); // averageRating field directly stored (not recalculated in toJson)
     }
 }

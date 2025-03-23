@@ -1,5 +1,30 @@
 {
-    "averageRating": 0,
-    "restaurants": [],
-    "demands": []
+    "restaurants": [
+        {
+            "name": "Sushi Bar Maumi",
+            "rating": "5",
+            "dishes": [
+                "Omakase",
+                "Uni Nigiri"
+            ]
+        },
+        {
+            "name": "Masayoshi",
+            "rating": "4.8",
+            "dishes": [
+                "Kaiseki",
+                "Chef's Selection Sushi"
+            ]
+        }
+    ],
+    "demands": [
+        {
+            "dish": "zd",
+            "restaurant": "df"
+        },
+        {
+            "dish": "new",
+            "restaurant": "new"
+        }
+    ]
 }

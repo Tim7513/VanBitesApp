@@ -4,18 +4,18 @@ import persistence.Writable;
 import org.json.JSONObject;
 
 public class Demand implements Writable {
-    private Restaurant restaurant;
+    private String restaurant;
     private String dish;
 
 
     //EFFECTS: constructs a demand with an according restaurant and dish
-    public Demand(Restaurant restaurant, String dish) {
+    public Demand(String restaurant, String dish) {
         this.restaurant = restaurant;
         this.dish = dish;
     }
 
     //EFFECTS: return the restaurant of the demand
-    public Restaurant getRestaurant() {
+    public String getRestaurant() {
         return restaurant;
     }
 
@@ -28,7 +28,7 @@ public class Demand implements Writable {
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("dish", dish);
-        json.put("restaurant", restaurant.toJson());
+        json.put("restaurant", restaurant);
         return json;
     }
 }

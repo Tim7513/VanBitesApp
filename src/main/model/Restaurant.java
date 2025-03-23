@@ -33,9 +33,6 @@ public class Restaurant implements Writable {
         return this.picture;
     }
 
-    public void setCuisine(String cuisine) {
-        this.cuisine = cuisine;
-    }
 
     public String getCuisine() {
         return cuisine;

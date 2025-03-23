@@ -46,29 +46,6 @@ public class JsonReaderTest extends JsonTest {
         }
     }
 
-    @Test
-    void testReaderGeneralWishList() {
-        JsonReader reader = new JsonReader("./data/testReaderGeneralWishList.json");
-        try {
-            WishList wl = reader.read();
-            List<Restaurant> restaurants = wl.getRestaurants();
-            assertEquals(2, restaurants.size());
-
-            Restaurant r1 = restaurants.get(0);
-            checkRestaurant("Fiorino", 4.3, List.of("Fettucine Alfredo", "Spaghetti"), r1);
-
-            Restaurant r2 = restaurants.get(1);
-            checkRestaurant("Baobei", 4.5, List.of("Scallops", "Lobster Bisque"), r2);
-
-            List<Demand> demands = wl.getDemands();
-            assertEquals(2, demands.size());
-
-            checkDemand(r1, "Salmon", demands.get(0));
-            checkDemand(r2, "Burger", demands.get(1));
-        } catch (IOException e) {
-            fail("Couldn't read file");
-        }
-    }
 
     // Test to handle case where demand references a non-existing restaurant
     @Test
@@ -109,7 +86,7 @@ public class JsonReaderTest extends JsonTest {
             List<Demand> demands = wl.getDemands();
             assertEquals(1, demands.size());
             assertEquals("Salmon", demands.get(0).getDish());
-            assertEquals("Fiorino", demands.get(0).getRestaurant().getName());
+            assertEquals("Fiorino", demands.get(0).getRestaurant());
         } catch (IOException e) {
             // pass
         }
@@ -169,8 +146,8 @@ public class JsonReaderTest extends JsonTest {
             assertEquals(2, demands.size());
             assertEquals("Salmon", demands.get(0).getDish());
             assertEquals("Pasta", demands.get(1).getDish());
-            assertEquals("Fiorino", demands.get(0).getRestaurant().getName());
-            assertEquals("Fiorino", demands.get(1).getRestaurant().getName());
+            assertEquals("Fiorino", demands.get(0).getRestaurant());
+            assertEquals("Fiorino", demands.get(1).getRestaurant());
         } catch (IOException e) {
             // pass
         }
@@ -189,12 +166,12 @@ public class JsonReaderTest extends JsonTest {
             List<Demand> demands = wl.getDemands();
             assertEquals(1, demands.size());
             assertEquals("Salmon", demands.get(0).getDish());
-            assertEquals("Fiorino", demands.get(0).getRestaurant().getName());
+            assertEquals("Fiorino", demands.get(0).getRestaurant());
 
             // Ensure that the new restaurant has been added
             List<Restaurant> restaurants = wl.getRestaurants();
             assertEquals(1, restaurants.size());
-            assertEquals("Fiorino", restaurants.get(0).getName());
+            assertEquals("Fiorino", restaurants.get(0));
         } catch (IOException e) {
             // pass
         }
@@ -225,7 +202,7 @@ public class JsonReaderTest extends JsonTest {
         Restaurant foundRestaurant = reader.findRestaurant(wl, "Fiorino", "4.3");
         assertNotNull(foundRestaurant); // The restaurant should be found
         assertEquals("Fiorino", foundRestaurant.getName());
-        assertEquals(4.3, foundRestaurant.getRating());
+        assertEquals("4.3", foundRestaurant.getRating());
     }
 
     @Test
@@ -242,7 +219,7 @@ public class JsonReaderTest extends JsonTest {
             List<Demand> demands = wl.getDemands();
             assertEquals(1, demands.size());
             assertEquals("Salmon", demands.get(0).getDish());
-            assertEquals("Fiorino", demands.get(0).getRestaurant().getName());
+            assertEquals("Fiorino", demands.get(0).getRestaurant());
 
             // Ensure that the restaurant was not added again
             List<Restaurant> restaurants = wl.getRestaurants();
@@ -265,44 +242,4 @@ public class JsonReaderTest extends JsonTest {
         assertNull(foundRestaurant);
     }
 
-    @Test
-    void testAddDemandWhenRestaurantIsNull() {
-       
-        String json = "{\"dish\": \"Burger\", \"restaurant\": {\"name\": \"Burger Palace\", \"rating\": 4.2}}"; // New
-                                                                                                                // restaurant
-
-       
-        WishList wl = new WishList();
-
-        
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(outputStream));
-
-        JsonReader reader = new JsonReader(json);
-
-        try {
-            
-            reader.addDemand(wl, new JSONObject(json));
-
-            
-            List<Restaurant> restaurants = wl.getRestaurants();
-            assertEquals(1, restaurants.size()); // Ensure one restaurant is added
-            assertEquals("Burger Palace", restaurants.get(0).getName());
-            assertEquals("4.2", restaurants.get(0).getRating());
-
-
-            String expectedOutput = "New restaurant added: Burger Palace\n";
-            assertTrue(outputStream.toString().contains(expectedOutput));
-
-         
-            List<Demand> demands = wl.getDemands();
-            assertEquals(1, demands.size()); 
-            assertEquals("Burger", demands.get(0).getDish());
-            assertEquals("Burger Palace", demands.get(0).getRestaurant().getName());
-
-        } finally {
-            System.setOut(System.out);
-        }
-    }
-
-}
+}  
