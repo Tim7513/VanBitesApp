@@ -1,12 +1,4 @@
 {
-    "restaurants": [{
-        "name": "Sushi Bar Maumi",
-        "rating": "5",
-        "dishes": [
-            "Omakase",
-            "Uni Nigiri"
-        ],
-        "picture": "sushiBarMaumi.jpg"
-    }],
+    "restaurants": [],
     "demands": []
 }
