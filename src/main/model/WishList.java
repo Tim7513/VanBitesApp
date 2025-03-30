@@ -36,7 +36,8 @@ public class WishList implements Writable {
             // do nothing
         } else {
             restaurants.remove(restaurant);
-            EventLog.getInstance().logEvent(new Event("Removed restaurant: " + restaurant.getName() + " from wishlist"));
+            EventLog.getInstance().logEvent(new Event("Removed restaurant: "
+                    + restaurant.getName() + " from wishlist"));
         }
     }
 
@@ -50,7 +51,8 @@ public class WishList implements Writable {
     public void addDemand(Demand demand) {
         if (!demands.contains(demand)) {
             demands.add(demand);
-            EventLog.getInstance().logEvent(new Event("Added demand: " + demand.getDish() + " at " + demand.getRestaurant() + " to wishlist"));
+            EventLog.getInstance().logEvent(new Event("Added demand: "
+                    + demand.getDish() + " at " + demand.getRestaurant() + " to wishlist"));
         }
     }
 
@@ -61,7 +63,8 @@ public class WishList implements Writable {
             // do nothing
         } else {
             demands.remove(demand);
-            EventLog.getInstance().logEvent(new Event("Removed demand: " + demand.getDish() + " at " + demand.getRestaurant() + " from wishlist"));
+            EventLog.getInstance().logEvent(new Event("Removed demand: "
+                    + demand.getDish() + " at " + demand.getRestaurant() + " from wishlist"));
         }
     }
 
