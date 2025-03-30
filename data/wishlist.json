@@ -1,5 +1,13 @@
 {
-    "restaurants": [],
+    "restaurants": [{
+        "name": "Five Sails",
+        "rating": "4.7",
+        "dishes": [
+            "Foie Gras",
+            "Seafood Tower"
+        ],
+        "picture": "fivesailsRestaurantImage.jpg"
+    }],
     "demands": [
         {
             "dish": "jk",

@@ -772,9 +772,7 @@ public class RestaurantApp extends JFrame {
         panel.add(demandsHeader);
         panel.add(Box.createRigidArea(new Dimension(0, 10)));
 
-        System.out.println("Number of demands: " + wishList.getDemands().size());
         for (Demand demand : wishList.getDemands()) {
-            System.out.println("Adding demand to UI: " + demand.getDish() + " at " + demand.getRestaurant());
             JPanel demandPanel = createWishListDemandPanel(demand);
             demandPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
             panel.add(demandPanel);
@@ -910,7 +908,6 @@ public class RestaurantApp extends JFrame {
 
         Demand demand = new Demand(restaurantField.getText(), dishField.getText());
         wishList.addDemand(demand);
-        System.out.println("Added demand: " + demand.getDish() + " at " + demand.getRestaurant());
 
         JOptionPane.showMessageDialog(mainFrame,
                 "Demand added to your wishlist!",
