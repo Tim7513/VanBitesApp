@@ -1,6 +1,8 @@
 package ui;
 
 import model.*;
+import model.Event;
+import model.EventLog;
 import persistence.*;
 
 import javax.swing.*;
@@ -200,8 +202,14 @@ public class RestaurantApp extends JFrame {
 
         if (result == JOptionPane.YES_OPTION) {
             saveWishList();
+            for (Event event : EventLog.getInstance()) {
+                System.out.println(event.toString());
+            }
             System.exit(0);
         } else if (result == JOptionPane.NO_OPTION) {
+            for (Event event : EventLog.getInstance()) {
+                System.out.println(event.toString());
+            }
             System.exit(0);
         }
     }

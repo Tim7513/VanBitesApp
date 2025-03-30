@@ -6,7 +6,8 @@
             "dishes": [
                 "Fettucine Alfredo",
                 "Spaghetti"
-            ]
+            ],
+            "picture": "'"
         },
         {
             "name": "Baobei",
@@ -14,7 +15,8 @@
             "dishes": [
                 "Scallops",
                 "Lobster Bisque"
-            ]
+            ],
+            "picture": ""
         }
     ],
     "demands": [

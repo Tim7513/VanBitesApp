@@ -30,4 +30,11 @@ To remove demand or restaurant, click on the "remove from wishlist" button
 There will be buttons on the top of the wishlist to only show restaurants or demands, click on those accordingly
 - The visual component is the images that are associated with the restaurants
 - Saving and loading the application will be prompted automatically, and just choose between whether or not you want to save or load it.
+
+**Phase 4: Task 2**
+
+Representative Sample:
+- Added restaurant: Sushi Bar Maumi to wishlist
+- Removed restaurant: Sushi Bar Maumi from wishlist
+- Added demand: dish1 at restaurant1 to wishlist
  

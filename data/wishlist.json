@@ -1,4 +1,13 @@
 {
     "restaurants": [],
-    "demands": []
+    "demands": [
+        {
+            "dish": "jk",
+            "restaurant": "kj"
+        },
+        {
+            "dish": "dish1",
+            "restaurant": "restaurant1"
+        }
+    ]
 }
