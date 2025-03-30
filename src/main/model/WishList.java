@@ -36,7 +36,8 @@ public class WishList implements Writable {
             // do nothing
         } else {
             restaurants.remove(restaurant);
-            EventLog.getInstance().logEvent(new Event("Removed restaurant: " + restaurant.getName() + " from wishlist"));
+            EventLog.getInstance()
+                    .logEvent(new Event("Removed restaurant: " + restaurant.getName() + " from wishlist"));
         }
     }
 
@@ -50,7 +51,8 @@ public class WishList implements Writable {
     public void addDemand(Demand demand) {
         if (!demands.contains(demand)) {
             demands.add(demand);
-            EventLog.getInstance().logEvent(new Event("Added demand: " + demand.getDish() + " at " + demand.getRestaurant() + " to wishlist"));
+            EventLog.getInstance().logEvent(
+                    new Event("Added demand: " + demand.getDish() + " at " + demand.getRestaurant() + " to wishlist"));
         }
     }
 
@@ -61,18 +63,16 @@ public class WishList implements Writable {
             // do nothing
         } else {
             demands.remove(demand);
-            EventLog.getInstance().logEvent(new Event("Removed demand: " + demand.getDish() + " at " + demand.getRestaurant() + " from wishlist"));
+            EventLog.getInstance().logEvent(new Event(
+                    "Removed demand: " + demand.getDish() + " at " + demand.getRestaurant() + " from wishlist"));
         }
     }
-
-    
 
     // EFFECTS: getting all of the demands on the wishlist.
     public List<Demand> getDemands() {
         return demands;
     }
-    
-    
+
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -81,20 +81,20 @@ public class WishList implements Writable {
         return json;
     }
 
-    //EFFECTS: returns restaurants in this wishlist as a JSON array
+    // EFFECTS: returns restaurants in this wishlist as a JSON array
     private JSONArray restaurantsToJson() {
         JSONArray jsonArray = new JSONArray();
-        for (Restaurant r: restaurants) {
+        for (Restaurant r : restaurants) {
             jsonArray.put(r.toJson());
         }
 
-        return jsonArray;        
+        return jsonArray;
     }
 
-    //EFFECTS: returns demands in this wishlist as a JSON array
+    // EFFECTS: returns demands in this wishlist as a JSON array
     private JSONArray demandsToJson() {
         JSONArray jsonArray = new JSONArray();
-        for (Demand d: demands) {
+        for (Demand d : demands) {
             jsonArray.put(d.toJson());
         }
 
@@ -104,6 +104,5 @@ public class WishList implements Writable {
     public boolean contains(Restaurant r) {
         return restaurants.contains(r);
     }
-
 
 }

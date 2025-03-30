@@ -37,4 +37,11 @@ Representative Sample:
 - Added restaurant: Sushi Bar Maumi to wishlist
 - Removed restaurant: Sushi Bar Maumi from wishlist
 - Added demand: dish1 at restaurant1 to wishlist
+
+**Phase 4: Task 3**
+
+If I were to refactor this project again, I would definitely make more associations/dependencies, to really make it cohesive.
+What this would look like perhaps is making the application more nested, as Demand would have a restaurant field of type restaurant instead of string.
+I was thinking of doing this initially, but honestly within the scope of this project and the time limitations that were given, it was unreasonable.
+Also, I believe that I could have ommitted the cuisine class, with the restaurant class having a cuisine field that is an enumeration. I initially made this class because optimizing an application for a console UI is very different than from a GUI, and so it was too late to make the change. Overall though, I am pleased with how the project turned out.
  
